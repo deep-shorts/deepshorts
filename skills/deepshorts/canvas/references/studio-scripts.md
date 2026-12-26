@@ -48,8 +48,9 @@ The source is the body of an async function: plain statements, `await` and `retu
 | `run(targets, {only?, fresh?})` | Starts work, with the changes above it. `only` names one part or output, as the `run` tool's (`"captions"`, `"video"`). Don't await it |
 | `params`, `log(...)` | What you passed; lines that come back in `log` |
 
-- **Name a node by its handle or its id**, everywhere: `v.media.insert(shot, …)`,
-  `image.picture("photo", canvas.node("n_h7c2x9ed"), …)`. There is no `kit.node("name")` to look up first.
+- **Name a node by its handle**, everywhere: `v.media.insert(shot, …)`; from an id,
+  `image.picture("photo", canvas.node("n_h7c2x9ed"), …)`. `run`, `editor.open` and `picture.open` take an
+  id too. There is no `kit.node("name")` to look up first.
 - **Content:** `canvas.add("text", { group, name, content })` (a text, JSON or Caption node; an object
   for JSON). `node.write(content)` makes the next version of one that is there.
 - **A file:** `canvas.add("image", { group, name, from: { library: "li_…" } })`, or `from: { upload: "up_…" }`,
@@ -79,6 +80,32 @@ run(beach);
 v.media.insert(beach, { at: 0, dur: 3000 });
 ```
 
+A voice's length isn't known until it is made, so a voice under pictures takes two scripts:
+
+```js
+// Script one: the words, and the voice that says them, with its captions.
+const words = canvas.add("text", { group: "Visuals", name: "words",
+  content: "The Moon pulls the sea. It comes in twice a day, and twice it goes out." });
+const voice = canvas.add("audio", { group: "Visuals", name: "voice", recipe: {
+  tool: "generate_speech", model: "eleven_v4", settings: { language: "en",
+    voices: [{ voice_id: "FZkK3TvQ0pjyDmT8fzIW", text: `{@${words.id}}` }] },
+  captions: { model: "scribe_v3", language: "en" } } });
+run(voice);                                  // makes the voice only: the text has its words already
+return { voice };
+```
+
+```js
+// Script two, once that run is done: the pictures over the voice, and its captions.
+const voice = canvas.node(params.voice);     // the id script one returned
+const v = await editor.open(canvas.add("timeline", { group: "Visuals", name: "tides" }));
+v.source(voice, { durationMs: voice.durationMs, transcript: voice.words, captions: voice });
+v.scene(1).hold(voice.durationMs);
+const each = Math.floor(voice.durationMs / params.shots.length);
+params.shots.forEach((shot, i) => v.media.insert(canvas.node(shot), { at: i * each, dur: each }));
+v.media.insert(voice, { at: 0, dur: voice.durationMs, track: "Voice", volume: 1 });
+v.captions({ style: params.style });         // a caption style's ds://library/ ref; left out, Subtitle
+```
+
 ## What to know
 
 1. **Everything lands at every `await`, and at the end.** Up to there, all of it is checked first, then
@@ -92,7 +119,8 @@ v.media.insert(beach, { at: 0, dur: 3000 });
 5. **Waiting for a run isn't there yet.** Leave out `await` and the run starts. What needs the result
    goes in the next script.
 6. **Try it first with `check: true`** when it costs or is long: it runs up to the first `await`, changes
-   nothing, and answers what it would do with the `estimate` of its runs.
+   nothing, and answers what it would do with the `estimate` of its runs. It refuses what the script
+   would be refused for, but for a file it brings in, the person's OK and the credits left.
 7. **`message`** names the change in the canvas's and each document's history ("Lay out the reel";
    a second change to the same one, "Lay out the reel, step 2").
 8. **`confirm: true`** holds for as long as nothing of the script has landed (opening a timeline lands
