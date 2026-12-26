@@ -436,11 +436,11 @@ One call for a whole plan (stages, groups, drafts and their links) or for many s
 | Three or more changes you already know, and nobody has to answer between them | One `canvas_script` |
 | One or two changes, or a change to something a person is working on | `canvas_edit` |
 | A step the person must OK first | Stop there; a second script after their answer |
-| A Library item, a text's content, frames, a search | Their own tools: a script can't (`library_use`, `node_write`) |
+| Nodes and what goes inside a timeline or a picture; texts, files and a run | One `studio_script` (below) |
+| Frames, a search | Their own tools: a script can't |
 
-On a new canvas: one script for the stages and groups, the texts and Library items into them, then
-one script for everything that links them. Log what you'll need next (`log(node.name, node.id)` comes back as `log`), not another
-`node_find`.
+On a new canvas, one script makes the stages, the groups and what goes in them. Log what you'll need
+next (`log(node.name, node.id)` comes back as `log`), not another `node_find`.
 
 A script is a short JavaScript. It runs once over the latest canvas (no network, no files, up to
 10 s) and every change it makes lands as **one change**. It never calls a provider: name what should run
@@ -461,8 +461,7 @@ run(canvas.find({ name: "scene_" }));
 ```
 
 ```text
-→ {applied: ["added @scene_1 (Draft) in Visuals", …, "added @scene_10 (Draft) in Visuals"],
-   run: {run: "rn_q7m2c9xe", state: "running", nodes: [{node: "@scene_1", id: "n_k3f9qm2t", state: "pending"}, …]}}
+→ {applied: ["added @scene_1 (Draft) in Visuals", …], run: {run: "rn_q7m2c9xe", state: "running", nodes: […]}}
 ```
 
 - A node in a script is named by its id (a name is refused, as in a tool argument); `canvas.find` takes names.
@@ -470,25 +469,28 @@ run(canvas.find({ name: "scene_" }));
 - `canvas.add` takes the kinds the view prints (`"timeline"`, `"image-editor"` too). Only the
   model's settings go in `recipe.settings`; `captions`, `beats`, `lipsync` go beside it, as `prompt` does.
 - Stages and groups: `canvas.addStage("Assets")`, `stage.addGroup("Visuals")` (or
-  `canvas.addGroup("Visuals", { stage })`, `stage` required). A script never makes a group on the
-  fly: `canvas.add(kind, { group })` needs a group that is there; with `{ stage }` instead, or
-  neither, the node goes in that stage's (or the first stage's) Unsorted.
-- Plain statements, no function around them. `canvas`, `run`, `log` and
-  `params` are there; `fetch`, timers and `await` aren't.
+  `canvas.addGroup("Visuals", { stage })`, `stage` required). `canvas.add(kind, { group })`
+  needs a group that is there; with `{ stage }`, or neither, the node goes in that (or the first)
+  stage's Unsorted.
+- Plain statements, no function around them. It has `canvas`, `run`, `log` and `params`; no
+  `fetch`, timers or `await`.
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
   called @scene_1: pick another name.` Nothing is changed.
-- Up to 200 changes per script (`LIMIT`): split bigger work, one group at a time.
+- Up to 200 changes per script (`LIMIT`): split bigger work by group.
 - Deletes and runs ask first as canvas_edit's do
   (`NEEDS_CONFIRM`: ask, then send it again with `confirm: true`).
 
 **A script a flavor or skill ships** (`skill_get` lists them in `scripts`, each with a header
 and its code): run it as is by name, `canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", params: {topic: "Tides"}})`.
-Its params are checked against its comment (an unknown one, a wrong type or a missing required
-one is refused, naming what it takes) and its defaults filled; a `.timeline.js` runs with
-`doc_script`. Or write your own from it. **Line numbers count from the first line of code**, never
-the comment.
+Its params are checked and its defaults filled; a `.timeline.js` runs with `doc_script`, a
+`.studio.js` with `studio_script`. Or write your own from it. **Lines count from the first line of
+code**, never the comment.
 
 The SDK, links, reading content, params and every refusal: `references/scripts.md`.
+
+**`studio_script`**: one script for the canvas, its timelines and its Image Editor pictures (five
+pictures added, run, and laid on a new timeline before they are made). Read
+`references/studio-scripts.md` before the first one.
 
 ## Working with others
 

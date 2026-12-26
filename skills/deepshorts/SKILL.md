@@ -5,7 +5,7 @@ description: Start here. What DeepShorts Studio is for, who it serves, the worki
 
 # DeepShorts Studio
 
-Version 1.0.2. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.3. In an installed copy (a plugin or a skills folder): if the first two digits of the
 DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
@@ -115,7 +115,8 @@ the examples in these skills pass it, as you must.
 3. **Drafts cost nothing.** A recipe placed on a node is a Draft until it runs. Place the whole
    plan, check it, then run. A run follows the links and reuses what is already Ready. When you
    already know three or more changes and nobody has to answer between them, make them in one
-   `canvas_script`, not one call each (see `canvas`).
+   `canvas_script`, not one call each; with a timeline or a picture among them, in one
+   `studio_script` (see `canvas`).
 4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
    built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
    only when you want a different result. Ask the price
@@ -173,7 +174,7 @@ from doing what they asked, do what they asked and mention the conflict.
 
 | Guide | Read before |
 |---|---|
-| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_look`, `run`, `run_wait`, `run_status`, `run_cancel`; and, when the person asks about comments, its `references/comments.md`: `comment_list`, `comment_read`, `comment_reply`, `comment_resolve` |
+| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `studio_script` (its `references/studio-scripts.md`), `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_look`, `run`, `run_wait`, `run_status`, `run_cancel`; and, when the person asks about comments, its `references/comments.md`: `comment_list`, `comment_read`, `comment_reply`, `comment_resolve` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
 | `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_look` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |

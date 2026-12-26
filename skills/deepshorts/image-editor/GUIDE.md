@@ -13,6 +13,8 @@ An **Image Editor node** is a picture made of layers: photos, words, shapes and 
 
 Add the node to a group with nothing in it: `<image-editor name="cover" />` with `canvas_edit`, or `canvas.add("code", { group, name: "cover", variant: "image-editor" })` in a `canvas_script`. It starts empty, 1080 by 1350; `canvas_view` gives its id.
 
+To add the node and build the picture in one call, or several covers at once: `studio_script`, with `const image = await picture.open(node)` and the same `image` as below (`canvas`, `references/studio-scripts.md`). The photos in it are made first.
+
 ## The loop
 
 | Step | Call |

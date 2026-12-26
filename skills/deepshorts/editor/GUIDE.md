@@ -56,6 +56,8 @@ on a timeline is refused: its content is its document's.
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`. Every operation by name, with the arguments of the common ones: `references/ops.md`. A refused edit says which one ("Edit 3 of 5") and what is wrong.
 Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
 words to cut by, a Library caption style; `v.beats`, a song's beats to cut on).
+Placing nodes as you add them, or pictures that aren't made yet (their clips show them once they
+are: `CLIP_NODE_NOT_MADE` until then): `studio_script` (`canvas`, `references/studio-scripts.md`).
 
 ## When it's refused
 

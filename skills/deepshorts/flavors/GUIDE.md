@@ -187,7 +187,9 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 in its first read; over MCP they are files you read as below.)
 
 A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
-`doc_script` on a timeline, `*.image.js` for `doc_script` on an Image Editor node. `skill_get` lists each in `files`; read one with `skill_get({skill, file:
+`doc_script` on a timeline, `*.image.js` for `doc_script` on an Image Editor node, `*.studio.js` for
+`studio_script` (the canvas and its timelines and pictures in one: `canvas`,
+`references/studio-scripts.md`). `skill_get` lists each in `files`; read one with `skill_get({skill, file:
 "scripts/setup.canvas.js"})` for the header DeepShorts writes (when to use it, each param, how to
 run it as is), and add `code: true` for its code. Read the header when a step might use it; read the
 code only to adapt it. When its `@use` fits the step:
