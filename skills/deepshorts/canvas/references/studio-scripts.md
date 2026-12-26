@@ -95,8 +95,9 @@ v.media.insert(beach, { at: 0, dur: 3000 });
    nothing, and answers what it would do with the `estimate` of its runs.
 7. **`message`** names the change in the canvas's and each document's history ("Lay out the reel";
    a second change to the same one, "Lay out the reel, step 2").
-8. **`confirm: true`** covers what the script does before its first `await`. Put a run that needs the
-   person's OK there.
+8. **`confirm: true`** holds for as long as nothing of the script has landed (opening a timeline lands
+   nothing by itself). Once something has, a run that needs the person's OK stops the script: put
+   such a run with the first changes.
 
 ## When it stops
 
@@ -118,14 +119,15 @@ the nodes by their ids (`canvas_view`).
 | `[CHANGED] …` | Someone changed the same thing. Read it again, keep what they did unless asked not to |
 | `[INVALID] Line 7: editor.open: await it, like "const v = await editor.open(edit)".` | Add the `await` |
 | `[INVALID] The script ended while it was still waiting: await every step.` | Await every `async` part |
-| `[NOT_YET] Waiting for a run isn't available yet: …` | Leave out the `await` before `run` or `ready` |
+| `[INVALID] Line 9: run: Waiting for a run isn't available yet: …` | The run has started: don't start it again. Leave out the `await` next time; what comes after goes in a new script |
 | `NODE_NOT_READY: 'voice' has no ready version yet …` | A sound is placed once it is made: wait for its run |
 | `@late isn't made yet, and a picture is put in by its size: wait for it first.` | The same, for an Image Editor picture |
-| `[NEEDS_CONFIRM] …` | Ask the person; then `confirm: true` (after a part landed: a new script for the rest) |
+| `[NEEDS_CONFIRM] …` | Ask the person. Nothing landed: send it again with `confirm: true`. A part landed (`state: "failed"`): a new script for the rest, with `confirm: true` |
 | `[INSUFFICIENT_CREDITS] …` | Tell the person |
 | `[LIMIT] …` | Split it |
 
-**Limits:** 10 seconds of the script's own time and 100 awaits a call. Between two awaits: 200 changes to
+**Limits:** 10 seconds of the script's own time, 2 minutes with landing its changes, and 100 awaits a
+call. Between two awaits: 200 changes to
 the canvas, 10 runs, 2,000 edits to timelines, 500 to pictures. 16 KB returned, 50 lines printed.
 
 ## Scripts a flavor or skill ships
