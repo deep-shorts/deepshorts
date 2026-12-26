@@ -1,6 +1,6 @@
 # The timeline text: what the engine accepts
 
-Generated from the timeline engine (timeline@1.0.0) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
+Generated from the timeline engine (timeline@1.0.1) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
 
 ## Tags and their attributes
 
@@ -153,6 +153,7 @@ An effect's setting: its id from `effects` on the clip's line, its setting by th
 | `CAPTION_TEXT_SHRUNK` | warning |
 | `TRANSITION_SOUND_MISSING` | warning |
 | `CLIP_NODE_GONE` | warning |
+| `CLIP_NODE_NOT_MADE` | warning |
 | `PICTURE_AS_VIDEO` | error |
 | `SAFE_ZONE` | warning |
 | `CUT_OFF_BEAT` | info |
