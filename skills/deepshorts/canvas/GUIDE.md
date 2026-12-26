@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
 ---
 
 # The canvas
@@ -478,7 +478,7 @@ run(canvas.find({ name: "scene_" }));
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
   called @scene_1: pick another name.` Nothing is changed.
 - Up to 200 changes per script (`LIMIT`): split bigger work, one group at a time.
-- `applied` lists the changes, folded past 20. Deletes and runs ask first as canvas_edit's do
+- Deletes and runs ask first as canvas_edit's do
   (`NEEDS_CONFIRM`: ask, then send it again with `confirm: true`).
 
 **A script a flavor or skill ships** (`skill_get` lists them in `scripts`, each with a header
@@ -504,20 +504,23 @@ The SDK, links, reading content, params and every refusal: `references/scripts.m
   and `patch`. Read it, decide (keep theirs, or write again on top of theirs), and write again:
   you have now seen everything up to its `rev`. After 3 refusals on the same field, stop and
   tell the person.
-- In a message to the person, tag a node as `[@name](ds://node/n_k3f9qm2t)`, with its name as it is
-  now.
+- In a message to the person, tag a node as `[@name](ds://node/n_k3f9qm2t)`, with its name now.
 - A `node_write` from a `baseVersion` older than a version someone else made since is
   `CHANGED` too (`Sumeet changed @script · version just now.`): read the node again, then write.
 - Answers with `others`, partial views, deleted nodes: `references/edits.md`, "When others change it too".
 - Never quietly undo a person's change. If you must, say so in the edit's `message` and in your reply.
 
+## Comments
+
+People leave comments on nodes and timelines (`comment_list`). Handle them only when the person
+asks; read `references/comments.md` first.
+
 ## Versions and going back
 
-Every change has a message, shown in History. The canvas has no Undo or Redo of its
-own: going back is a version. People bring an older version back with History's **Restore**,
-which makes it current, and its recipe with it (the one a plain rerun then uses);
-a change you made to a node's content has **Undo** on your step in the chat, which brings the
-version before back as a new version. You have no undo tool: to go back on a node's content use
+Every change has a message, shown in History. The canvas has no Undo or Redo: going back is a
+version. People use History's **Restore**, which makes an older version and its recipe current, or
+**Undo** on your step in the chat, for a change you made to a node's content.
+You have no undo tool: to go back on a node's content use
 `node_write(fromVersion)`; to reverse a structure change, make the opposite `canvas_edit`.
 Versions are 1 to `v`: `node_read` with `version` reads one, its recipe, the nodes it was made from (`links`) and who made it (`by`).
 
