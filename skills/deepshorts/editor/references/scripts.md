@@ -97,8 +97,8 @@ function render({ video, kit, log }) {
 
 ### Scenes over a voice-over
 
-A narrated video (a voice-over, no recording with a picture): the voice is sound, never a
-`source` clip. Each scene is a `hold` from its first word to the next scene's first word (the
+A narrated video (a voice-over, no recording with a picture): the voice is sound, so no scene is
+cut from it. Each scene is a `hold` from its first word to the next scene's first word (the
 first from 0, the last to the voice's end), its visual full frame and silent, and the voice plays
 whole on a Voice track. `source()` is still called, only so the captions know the words. The
 voice carries its captions (`captions` on its recipe), so it gives its own `words`; an old

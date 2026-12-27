@@ -275,9 +275,9 @@ Unless the person or the flavor asks for something else:
 - **A visual's own sound is off** (`volume: 0` in `scene.media`, `volume={0}` in the text): what's
   heard is the voice, the music and the sound effects. A clip's sound stays only when the person
   asks or the plan says the scene plays with its own sound.
-- **A voice-over is sound on its own track, never a source.** `v.source()` is for a recording
-  with a picture (a talking head, `@cut.video`): given an audio file it makes it a video clip, and
-  the render fails ("No video track found for …mp3"). Over a voice-over, each scene is a
+- **A voice-over is sound on its own track: never cut a scene from it.** Scenes are cut from a
+  recording with a picture (`@cut.video`); cut from audio, the render fails ("No video track found
+  for …mp3"). Call `v.source(voice, …)` only so the captions know its words. Each scene is a
   `hold` from its first word to the next scene's first word, and the voice plays whole on a Voice
   track with `v.media.insert` (`references/scripts.md` "Scenes over a voice-over").
 - **A transition belongs to the scene it leaves.** `scene.transition('fade')` on scene 3 fades

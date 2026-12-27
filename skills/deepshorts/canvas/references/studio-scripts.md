@@ -61,6 +61,7 @@ await review([voice, ...pictures], "Every word clear; one look across the pictur
 
 const edit = canvas.add("timeline", { stage: reel, name: "tides_edit" });
 const v = await editor.open(edit);
+// Only so the captions know its words: no scene is cut from a voice, it plays on its own track below.
 v.source(voice, { durationMs: voice.durationMs, transcript: voice.words, captions: voice });
 v.scene(1).hold(voice.durationMs);
 const each = Math.floor(voice.durationMs / pictures.length);
@@ -159,9 +160,13 @@ needs one; without it the script is refused before that run starts, with what th
 cost. Set it a little over that. When the person named a limit, it is theirs. `check: true` gives the
 expected cost up to the first `await`, changing nothing. The answers say what is `spent`.
 
+**A new script's budget starts afresh:** what an earlier script spent isn't counted. When you write a
+script for the rest of a job, take what was `spent` off the person's limit yourself.
+
 ## When it stops for you
 
-Your call ends as soon as the script needs you or the person, or is over. Look at `state`:
+Your call ends as soon as the script needs you or the person, or is over. Look at `state`; `next` says
+what to do about it, and `log` what the script has printed so far:
 
 | `state` | What to do |
 |---|---|
@@ -169,11 +174,12 @@ Your call ends as soon as the script needs you or the person, or is over. Look a
 | `review` | Look at each node in `reviews` (`node_look`, `node_read`) for what its `note` asks. Fix what isn't good with the usual tools, then `resume` |
 | `needs input` | Give the person the link in `forms`, or show the form with `node_ask`. It goes on by itself once they send it: don't `resume` |
 | `on hold` | Read `hold` (below), then `resume` |
-| `done` | Read `returned` and `diagnostics` |
+| `done` | Read `returned` and `diagnostics`. After `check: true` it means only that the check passed: nothing ran and nothing landed |
 | `failed` | What `landed` lists is there. Write a script for the rest |
 | `stopped` | `error` says why: somebody stopped it (`STOPPED`), nobody answered it for 7 days (`LIMIT`), whoever started it has no access any more (`FORBIDDEN`), or the canvas was deleted (`NOT_FOUND`). What `landed` lists stays |
 
-**Waiting for it.** If your client shows the call as a task, wait for the task: don't poll as well. If not,
+**Waiting for it.** If your client shows the call as a task, wait for the task: don't poll as well. You
+may then never see `waiting`: the call comes back at the first review, with the work before it made. If not,
 wait `checkAfterSeconds`, then `run_status({canvas, run: "sr_…"})`; `run_wait` with the same id only if you
 can't wait. Each answers as `studio_script` does. `run_cancel` with the id stops the script and what it is
 making. `canvas_view` lists the scripts of the canvas that haven't ended, so you can take over one that
@@ -229,7 +235,7 @@ canvas.add("text", { group: "Visuals", name: "brief", content: `Tone: ${answers.
 
 ### On hold
 
-Nothing of the next step was done. `hold.why` says what it needs, `hold.message` in words:
+What `hold.message` is about hasn't started. `hold.why` says what it needs:
 
 | `why` | Do |
 |---|---|
@@ -242,7 +248,8 @@ A script waits 7 days for you or the person, then it stops.
 ## What to know
 
 1. **Everything lands at every `await`, and at the end.** Up to there, all of it is checked first, then
-   lands: the canvas and its runs, new content, then each timeline and picture.
+   lands: the canvas and its runs, new content, then each timeline and picture. A run that renders goes
+   last, so `await run(edit)` right after your edits renders them: no `await` is needed in between.
 2. **A picture or a video can be placed before it is made**, with a length (`dur`). A voice or a song
    can't: its length isn't known, so `await run(voice)` first. An Image Editor picture takes only
    pictures that are made: `await` those too.
@@ -253,7 +260,8 @@ A script waits 7 days for you or the person, then it stops.
 5. **`await run(…)` only when what follows needs what it makes.** Everything else can be placed at once,
    and the script is over sooner.
 6. **Try it first with `check: true`** when it costs or is long: it runs up to the first `await`, changes
-   nothing, and answers what it would do with the `estimate` of its runs. It refuses what the script
+   nothing, and answers `done` with what it would do (`applied`), the `estimate` of its runs, and no
+   `script`: send it again without `check` to run it. It refuses what the script
    would be refused for, but for a file it brings in, the person's OK and the credits left.
 7. **`message`** names the change in the canvas's and each document's history ("Lay out the reel";
    a second change to the same one, "Lay out the reel, step 2").
