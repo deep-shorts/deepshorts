@@ -38,7 +38,7 @@ node_read({canvas: "s_k3f9qm2t", node: "n_8t3kq7w2", limit: 40})
 
 ## node_write
 
-Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromVersion`,
+Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromSkill`, `fromVersion`,
 `remove`, `captionsFrom`, `outputs` or `draft` (`references/node-write.md`).
 
 | Case | Call |
@@ -48,8 +48,10 @@ Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromV
 | A small change in a JSON node | `node_write({canvas, node: "n_d3m8w2qa", baseVersion: 2, edits: [{old: '"duration": 30', new: '"duration": 45'}]})`, exact text copied from `node_read` |
 | A JSON node that follows a schema | `node_write({canvas, name: "scene_3_segments", kind: "json", schema: "segments", content: "{…}"})`; checked before the version is made (below) |
 | A file from the web | `node_write({canvas, name: "car_ref", group: "Visuals", fromUrl: "https://images.example.com/car.jpg"})` |
+| A file a skill ships (its logo) | `node_write({canvas, name: "logo", group: "Visuals", fromSkill: {skill: "spotify", file: "references/logo.png"}})` |
 | Back to an old version | `node_write({canvas, node: "n_8t3kq7w2", baseVersion: 5, fromVersion: 3})` |
 | A voice's words fixed | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, edits: [{old: "\"Kiya\"", new: "\"Kia\""}]})`: a new version, the same sound |
+| A word nobody said taken out | The same, with the word's whole line as `old` and `new: ""` (`captions`) |
 | A voice's captions taken off | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 2, remove: ["captions"]})`: the sound stays; new sounds come without words |
 
 - `baseVersion` is required for an existing node: the `v` you read (0 when none is Ready). If
@@ -65,7 +67,8 @@ Exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`, `fromV
 ## Files from the web: fromUrl
 
 - http or https, an image, video or audio file (not a web page), up to 2 GB, answering within
-  40 s. A link already ours is kept without a copy. It costs no credits.
+  40 s. Its kind is read from the file itself, so a link with no extension or a generic type works.
+  A link already ours is kept without a copy. It costs no credits.
 - `[INVALID] fromUrl is a web page, not a file: use web_scrape, or give the image link.`
 - `[INVALID] That link answered 403 at example.com: the site blocks copying.` (404: gone or private;
   5xx: the site is failing.) Download the file and send it with `upload_media`, or give another

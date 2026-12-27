@@ -89,7 +89,8 @@ piece; its voice is the one you write in.
 
 **Visual.** Fill its prompt template (`{subject}` and any other slot) for each image, with the
 model its Tools part recommends; a style picture comes first and, once approved, is the reference
-(see `image`). Bring any reference images it ships onto the canvas once (`node_write(fromUrl)` with each file's url) and link
+(see `image`). Bring any reference images it ships onto the canvas once, by the skill and the file's path
+(`node_write({canvas, name: "look_ref", fromSkill: {skill: "<slug>", file: "references/look.png"}})`), and link
 them from `reference_images`; follow its guidance; vary the framing within it. For video, use
 its Video prompt and guidance on `generate_video`, starting from the approved still (see `video`).
 
@@ -101,8 +102,8 @@ graphic from it first. Every rule in `graphics` and `graphics-code` still applie
 (`<Theme theme={THEMES.…}>`, or a brand kit's colours and fonts mapped as its Theme section says)
 and import its helpers; never restyle by changing a constant they export. A skill may ship its own graphics
 as files: `skill_get` lists them in `files` (`references/{name}.graphic.tsx`), `file` gives one's card (`code: true` its source), and its page tags them
-as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup.json`). Such
-a graphic is **always copied** into a new graphic node, never placed (`graphics`, "A skill's
+as chips (`[@Caret swap · Fast](ds://graphic/caret-swap#fast)`, the variation in `setup.json`). Place
+such a graphic as a new node with `node_write(fromSkill)`; never copy its code by hand (`graphics`, "A skill's
 graphic file").
 
 **Sound.** Follow its direction for voices (tags, pace), its picks for music and sound effects
@@ -132,7 +133,7 @@ A format has no form. What it needs to start comes from one of two places:
 
 **Brand kits.** A kit's colours, fonts, logo and voice win over your taste everywhere in the
 piece; its rules on claims and wording apply to the script. Place its logo from the Library as
-the kit tags it. When it tags a design system, build from that system and put the kit's own
+the kit tags it, or, when the kit ships it as a file, with `node_write({canvas, name: "logo", fromSkill: {skill: "<slug>", file: "references/logo.png"}})`: the real logo, never drawn again. When it tags a design system, build from that system and put the kit's own
 values (colours, fonts, logo) over it.
 
 **Design systems.** Its colours, type scale, spacing, parts and motion are the look: use them

@@ -135,21 +135,18 @@ Cloth reveal, Fluted glass): it has no elements, its colours are one to three pa
 ### A skill's graphic file
 
 A Motion graphics skill (or a flavor) may ship its own graphics as files,
-`references/{name}.graphic.tsx` (see `skills`). It is never in the Library and never placed as
-it is: you **copy** it into a new graphic node, then it is the canvas's own graphic.
+`references/{name}.graphic.tsx` (see `skills`). It is never in the Library: you **place** it from the skill as a new graphic
+node, then it is the canvas's own graphic.
 
 - `skill_get({skill})` lists them in `files`, by path (`references/{name}.graphic.tsx`) and
   size. `skill_get({skill, file})` gives one's **card**, the Library card's shape
   (`description`, `inputs`, `layers`, `behaviour`, `width`, `height`, `durationMs`), or its
-  `problems` when it doesn't work: don't use it, tell the person. Pick by the card; read the
-  code only to copy it.
-- **Copy it**: add a code node (step 3 of the loop below), read the source (`skill_get({skill, file, code:
-  true})`), `doc_print` the new node (an edit stands on a read), then one `doc_edit` with `source.replace` (the whole file, header comment included),
-  `frame.set` from the header (`width`, `height`, `fps` or 30, `durationInFrames` = `durationMs`
-  × fps / 1000, `posterFrame`, `role`, `leadInMs`) and one `input.declare` per field of the
-  header's `inputs`. A chip's variation (`setup`: `inputs`, `elements`) goes on as `input.set`
-  and `part.set`. Then `doc_check`, as any graphic; it stays Live until a render makes the version.
-- It is a level 3 start too: copy it, then change the code with `source.edit` when it is close but
+  `problems` when it doesn't work: don't use it, tell the person. Pick by the card.
+- **Place it**: `node_write({canvas, name, group, fromSkill: {skill, file}})`. The server copies the
+  whole file in with its size, length and inputs, checks it, and makes v1. Never copy the code over by
+  hand. Then `doc_print` it and set its words, colours and inputs with `doc_edit`; a chip's variation
+  (`setup`: `inputs`, `elements`) goes on as `input.set` and `part.set`.
+- It is a level 3 start too: place it, then change the code with `source.edit` when it is close but
   not right. When the skill says to draw your own topic on it (new shapes, new steps), write the
   whole new source as a second `source.replace`; after that, `source.edit` again. The skill's
   file never changes; only a person adds a new one.
