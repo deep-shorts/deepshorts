@@ -27,7 +27,7 @@ A voice, or a node, may set these (a value outside its range is refused with the
 **Older models.** `eleven_v3`, `eleven_multilingual_v2` and `eleven_flash_v2_5` are no longer
 offered: a recipe or a voice naming one speaks with `eleven_v4`, and settings v4 doesn't take
 (`speed`, `style`, `speaker_boost`) are left out. Write `eleven_v4` yourself. `bulbul:v3` is
-refused: its speakers don't exist on `bulbul:v4-flash`, so pick a Sarvam voice from the Library.
+refused: its speakers don't exist on `bulbul:v4-flash`, so pick a Sarvam voice from the library.
 
 ## What each setting does, measured
 

@@ -72,7 +72,7 @@ words to cut by, a Library caption style; `v.beats`, a song's beats to cut on).
 
 A clip's file is a ref: `ds://node/<nodeId>` (a node of **this canvas**; the names `doc_print`
 lists under `media`) or `ds://library/<id>` (a Library item). Anything else is refused: "A
-timeline uses this canvas's nodes or Library items."
+timeline uses this canvas's nodes or library items."
 
 - **A clip follows its node's latest version.** A new image, a re-voiced line or a new caption
   style shows in the editor and its preview at once; nothing in the document is rewritten.
