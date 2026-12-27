@@ -3,7 +3,8 @@
 Part of the `editor` skill. `doc_script(canvas, node, source | script, message, params?)` runs a short
 JavaScript over the timeline as it is now and lands what it makes as **one change** (one
 revision, one Undo). It's the right tool for a first assembly or a change across many scenes or
-clips; for a few changes, use `doc_edit`. Print the timeline first (`doc_print`): the change
+clips; for a few changes, use `doc_edit`. An edit that also adds nodes, or waits
+for a voice or pictures to be made, is a `studio_script` (`canvas`, `references/studio-scripts.md`). Print the timeline first (`doc_print`): the change
 stands on your read mark, and is refused `CHANGED` when someone else changed the same thing
 since.
 

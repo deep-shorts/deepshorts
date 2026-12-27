@@ -436,8 +436,8 @@ One call for a whole plan (stages, groups, drafts and their links) or for many s
 |---|---|
 | Three or more changes you already know, and nobody has to answer between them | One `canvas_script` |
 | One or two changes, or a change to something a person is working on | `canvas_edit` |
-| A step the person must OK first | Stop there; a second script after their answer |
-| Nodes and what goes inside a timeline or a picture; texts, files and a run | One `studio_script` (below) |
+| A step the person must OK first | Stop there, or a `studio_script` with a review |
+| Nodes and what goes inside a timeline or a picture; anything that waits | One `studio_script` (below) |
 | Frames, a search | Their own tools: a script can't |
 
 On a new canvas, one script makes the stages, the groups and what goes in them. Log what you'll need
@@ -489,8 +489,8 @@ code**, never the comment.
 
 The SDK, links, reading content, params and every refusal: `references/scripts.md`.
 
-**`studio_script`**: one script for the canvas, its timelines and its Image Editor pictures (five
-pictures added, run, and laid on a new timeline before they are made). Read
+**`studio_script`**: one script for the canvas, its timelines and pictures. It can wait for what it
+runs, stop for you to look, and ask the person: a whole reel in one. Read
 `references/studio-scripts.md` before the first one.
 
 ## Working with others

@@ -5,7 +5,7 @@ description: Start here. What DeepShorts Studio is for, who it serves, the worki
 
 # DeepShorts Studio
 
-Version 1.0.8. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.9. In an installed copy (a plugin or a skills folder): if the first two digits of the
 DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
@@ -115,8 +115,8 @@ the examples in these skills pass it, as you must.
 3. **Drafts cost nothing.** A recipe placed on a node is a Draft until it runs. Place the whole
    plan, check it, then run. A run follows the links and reuses what is already Ready. When you
    already know three or more changes and nobody has to answer between them, make them in one
-   `canvas_script`, not one call each; with a timeline or a picture among them, in one
-   `studio_script` (see `canvas`).
+   `canvas_script`, not one call each; with a timeline or a picture among them, or a wait for what
+   is made, in one `studio_script` (see `canvas`).
 4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
    built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
    only when you want a different result. Ask the price

@@ -26,7 +26,8 @@ canvas_script({canvas, source | script, params?, rev?, message?, run?, fresh?, c
 | `console.log(...)` | Printed lines come back in `log` (up to 50 lines, 2,000 characters each) |
 | `params` | What you passed as `params` (`{}` when nothing); a `{node}` param is the node's handle, as `canvas.node(id)` gives it |
 
-Not there: `fetch`, timers, `await`, files, the environment. `Math.random()` is seeded and `Date`
+Not there: `fetch`, timers, `await`, files, the environment. A script that has to wait for what it
+runs, for your look or for the person's answer is a `studio_script` (`references/studio-scripts.md`). `Math.random()` is seeded and `Date`
 is fixed to the call's time.
 
 ## The canvas
