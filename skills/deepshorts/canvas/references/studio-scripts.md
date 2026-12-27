@@ -171,7 +171,7 @@ Your call ends as soon as the script needs you or the person, or is over. Look a
 | `on hold` | Read `hold` (below), then `resume` |
 | `done` | Read `returned` and `diagnostics` |
 | `failed` | What `landed` lists is there. Write a script for the rest |
-| `stopped` | Somebody stopped it, or it waited 7 days; `error` says which. What `landed` lists stays |
+| `stopped` | `error` says why: somebody stopped it (`STOPPED`), nobody answered it for 7 days (`LIMIT`), whoever started it has no access any more (`FORBIDDEN`), or the canvas was deleted (`NOT_FOUND`). What `landed` lists stays |
 
 **Waiting for it.** If your client shows the call as a task, wait for the task: don't poll as well. If not,
 wait `checkAfterSeconds`, then `run_status({canvas, run: "sr_…"})`; `run_wait` with the same id only if you
@@ -247,7 +247,8 @@ A script waits 7 days for you or the person, then it stops.
    can't: its length isn't known, so `await run(voice)` first. An Image Editor picture takes only
    pictures that are made: `await` those too.
 3. **After an `await` handles read the canvas as it is then.** A node someone deleted is refused where
-   it is used.
+   it is used. What someone else changed since the script began stays theirs: when the script changes the
+   same field or content, that step doesn't land and the script ends `failed` (`CHANGED`).
 4. **A timeline or a picture the script didn't add is read first** (`doc_print`), as before a `doc_edit`.
 5. **`await run(…)` only when what follows needs what it makes.** Everything else can be placed at once,
    and the script is over sooner.
@@ -282,7 +283,7 @@ the nodes by their ids (`canvas_view`).
 | `[INVALID] The script ended while it was still waiting: await every step.` | Await every `async` part |
 | `[INVALID] … needs a budget …` | Send it again with `budget` |
 | `[RUN_FAILED] … @voice failed: …` | Fix what it names. What landed is there: a new script for the rest |
-| `The script didn't repeat the same way` | It decided something from what isn't the same each time. A new script for the rest |
+| `[NOT_REPEATABLE] The script didn't repeat the same way.` | It decided something from what isn't the same each time. A new script for the rest |
 | `NODE_NOT_READY: 'voice' has no ready version yet …` | A sound is placed once it is made: `await run(voice)` first |
 | `@late isn't made yet, and a picture is put in by its size: wait for it first.` | The same, for an Image Editor picture |
 | `[NEEDS_CONFIRM] …` | Ask the person, then send it again with `confirm: true`. Nothing landed |
@@ -292,6 +293,9 @@ the nodes by their ids (`canvas_view`).
 **Limits:** 10 seconds of the script's own time, 2 minutes with landing its changes, and 100 awaits a
 script. Between two awaits: 200 changes to
 the canvas, 10 runs, 2,000 edits to timelines, 500 to pictures. 16 KB returned, 50 lines printed.
+At most 30 of the awaits wait for work, a review or an answer, and the work each waits for may take a day.
+"This script has too much behind it to go on": all it did before is gone over each time it goes on, and
+that took too long. Write a new script for the rest.
 
 ## Scripts a flavor or skill ships
 
