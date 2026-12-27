@@ -50,6 +50,7 @@ together (speech by characters, the transcription by seconds).
 |---|---|
 | A new voice with captions | Write `captions={{ model: "scribe_v3", language: "hi" }}` on its line and run it |
 | Captions on a voice that has none | `run({canvas, target: ["n_m5b2k8xc"], only: "captions"})`: a new version, the same sound, only the transcription charged |
+| Captions on an uploaded sound, with the model or language you choose | The same `run` with `changes: {"n_m5b2k8xc": {captions: {model: "scribe_v3", language: "hi"}}}` |
 | Its captions failed (the sound landed) | The same `run` with `only: "captions"` makes them again into that version; a plain run of the unchanged voice does too |
 | Words fixed | `node_write` edits on the voice (below): a new version, the same sound |
 | No captions any more | `node_write({canvas, node: "n_m5b2k8xc", baseVersion: 3, remove: ["captions"]})`: the sound stays, new sounds come without words |
@@ -143,8 +144,9 @@ anything else ("Kia EV9" as "Kiya EV nine", "₹1.38" as "1 38").
    `baseVersion` the `v` you read:
    edit the lines you read, the word's id with it so `old` is found once:
    `node_write({canvas, node: "n_g4k7z3pa", baseVersion: 1, edits: [{old: "w_k3f9qm2t 2.86–2.98 Kiya", new: "w_k3f9qm2t 2.86–2.98 Kia"}]})`.
-   Only the lines you change are read back, each into its word (one line for one: to add or take
-   out words, write the whole `content`). Change only the words, never their times or ids, and
+   Only the lines you change are read back, each into its word. A word nobody said (a sound heard as
+   "oh") comes out by its whole line: `{old: "w_9g0ycsz5 4.10–4.32 oh\n", new: ""}`. To add words,
+   write the whole `content`. Change only the words, never their times or ids, and
    **read the node again just before you edit it**.
 3. When the voice itself said it wrong, fix the voice-over (see `speech`) and run it again: a voice
    with captions brings new words with its new sound (a separate Caption node: run it after).

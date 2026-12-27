@@ -309,8 +309,9 @@ Write it with `node_write`, from exactly one source:
 |---|---|
 | `content` | The whole text or JSON (a new script) |
 | `edits` | Exact `{old, new}` changes inside a text or a JSON node's text (copied from `node_read`) |
-| `fromUrl` | A public image, video or audio link, copied in (≤2 GB, answering within 40 s). Its kind is what the file is, by its own bytes: a link with no extension or a generic type works; a web page is refused |
+| `fromUrl` | A public image, video or audio link, copied in (≤2 GB, answering within 40 s); a web page is refused |
 | `fromUpload` | An `upload_media` id, once its bytes are PUT |
+| `fromSkill` | A file a skill ships (a logo, a graphic): `{skill, file}`, by its path. Never redraw it |
 | `fromVersion` | An older version, to go back |
 | `outputs` | A timeline's, a motion graphic's or an Image Editor node's outputs (its render settings by name), the whole map, with `node` alone: no `baseVersion`, no version made (`editor`, "Outputs"; `graphics`, "Looking and rendering"; `image-editor`) |
 
@@ -318,8 +319,8 @@ Drafts of a schema node (`draft`, `draftRev`), what a graphic or timeline takes,
 schema check: `references/node-write.md`.
 
 For an existing node pass `baseVersion`, the `v` you read (0 when it has no Ready version). Give
-`node` (an existing node's id) or, for a new node, `name` instead: it needs `kind` (except from a
-URL or upload) and can take `group` (a group, or a stage for its Unsorted, by name or id; left
+`node` (an existing node's id) or, for a new node, `name` instead: it needs `kind` (except with
+a file) and can take `group` (a group, or a stage for its Unsorted, by name or id; left
 out, the first stage's Unsorted). A `name` already on the canvas is refused
 (`@scene_2 is already on the canvas (n_p4w8d2nh): write to it with node "n_p4w8d2nh", or pick another name.`).
 

@@ -1,7 +1,7 @@
 # node_write: drafts and schema nodes
 
 `node_write` takes exactly one source per call: `content`, `edits`, `fromUrl`, `fromUpload`,
-`fromVersion`, `remove` (`["captions"]`, `["beats"]`, `["lipsync"]`, or several: each its own
+`fromSkill`, `fromVersion`, `remove` (`["captions"]`, `["beats"]`, `["lipsync"]`, or several: each its own
 version), `captionsFrom`, `outputs` or `draft` alone. A call with none, or with two, is refused `INVALID`, listing the sources.
 
 ## Motion graphics and timelines
@@ -9,7 +9,8 @@ version), `captionsFrom`, `outputs` or `draft` alone. A call with none, or with 
 Both are code nodes: `content` and `edits` are refused (use `doc_edit`; only a render makes a
 version). `fromVersion` brings an older version back as one change of the document, a Draft, not
 saved. A new one is added with `canvas_edit` (a code node, no content), its source written with
-`doc_edit` (`source.replace`) and checked with `doc_check`.
+`doc_edit` (`source.replace`) and checked with `doc_check`. A graphic a skill ships is a new node in
+one call, `name` with `fromSkill`; on a node that is there it is refused.
 
 ## A JSON node that follows a schema
 

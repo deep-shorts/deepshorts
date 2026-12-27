@@ -110,8 +110,8 @@ skill_get({skill: "flat-finance"})                     → its Prompt template, 
    picture already holds the shot's subject or place, link the character sheet alone.
 3. **A recurring character:** one fixed sentence (shape, clothes and their colours) pasted word for
    word into every prompt; a character sheet, if the style has a template for one, linked too.
-4. If the style ships reference images, bring them onto the canvas once (`node_write(fromUrl)` with
-   each file's url, in a References group) and link them as its text says.
+4. If the style ships reference images, bring them onto the canvas once (`node_write` with
+   `fromSkill: {skill, file}`, in a References group) and link them as its text says.
 5. Follow its guidance (palette, composition, what to avoid); a clip comes last, from an approved
    shot, with the style's Video prompt (see `video`).
 6. Name the style in the nodes' `context` or the edit's `message`, so later work can match it.
