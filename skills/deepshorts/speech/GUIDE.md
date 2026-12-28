@@ -29,7 +29,8 @@ In a `canvas_script` a node goes by its id, in the words too:
 ## Voices
 
 A Library voice is a **voice setting**: the provider's voice id, the model it speaks with, and its
-language, speed, instructions and other settings. Link it and leave the model out:
+language, speed, instructions and other settings. Place it as a node, link that node (never the
+item itself, `ds://library/…`) and leave the model out:
 
 ```text
 library_search({type: "voice", query: "teacher", language: "hi"})

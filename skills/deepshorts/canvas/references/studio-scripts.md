@@ -96,6 +96,9 @@ The source is the body of an async function: plain statements, `await` and `retu
   for JSON). `node.write(content)` makes the next version of one that is there.
 - **A file:** `canvas.add("image", { group, name, from: { library: "li_…" } })`, or `from: { upload: "up_…" }`,
   or `from: { url: "https://…" }`: one of them.
+- **A Library voice is a node first**, linked by its id, with no `model`: `const narrator = canvas.add("audio",
+  { group, name: "narrator", from: { library: "li_…" } })`, then `voices: [{ voice_id: "@" + narrator.id, text }]`.
+  A `ds://library/…` link isn't taken as a voice; a provider's own voice id needs a `model`.
 - **What is made, read from its handle:** `node.durationMs`, `node.width`, `node.height`, `node.words`,
   `node.beats`, `node.content`. Words or beats that aren't there yet are refused, saying so.
 - **Side by side:** `await Promise.all([run(voice), run(pictures)])`, or async functions of your own.
