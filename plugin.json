@@ -27,7 +27,7 @@
         "shortDescription": "Video studio your agent runs",
         "longDescription": "DeepShorts is a video studio your agent runs. Give it a brief and it researches the topic with sources, writes the script, makes the images, video clips, voice, captions, music and motion graphics, and assembles them into a video on a DeepShorts canvas. Every result stays editable: each piece is a versioned node you can review, change and run again, and the finished video opens in a timeline editor.\n\nMade for businesses and agencies that publish information and learning video: short reels, explainers, product demos, training videos and tutorials. The included skill teaches the agent how each tool works, so it reads a canvas before changing it, estimates the cost before it generates, and asks before it spends.\n\nWhat it can do: find or start a canvas, research and write, generate and edit media, search and save to your Library, look up skills and flavors, and put finished work on the Calendar as a draft for you to approve.\n\nLimits: you need a DeepShorts account, and you sign in when you connect. Generating media uses your team's credits. Nothing is posted to a social account without your approval. It works only on canvases your account can open.",
         "developerName": "DeepShorts",
-        "category": "Productivity",
+        "category": "Creativity",
         "capabilities": [
           "Research a topic with sources",
           "Write and edit a script",
@@ -59,13 +59,13 @@
             },
             {
               "description": "Start a new canvas",
-              "prompt": "Start a new DeepShorts canvas called Coffee explainer.",
+              "prompt": "Start a new DeepShorts canvas called Tea explainer.",
               "tools_triggered": "canvas_create",
-              "expected_behavior": "Creates an empty canvas named Coffee explainer and returns its link. Nothing is generated and no credits are used."
+              "expected_behavior": "Creates an empty canvas named Tea explainer and returns its link. Nothing is generated and no credits are used."
             },
             {
               "description": "Read what is on a canvas",
-              "prompt": "Open my canvas How chilli came to India and tell me what is on it.",
+              "prompt": "Open my DeepShorts canvas How coffee is made and tell me what is on it.",
               "tools_triggered": "canvas_list, canvas_view",
               "expected_behavior": "Finds the canvas by name and describes its stages and nodes (script, images, voice, edit) without changing anything."
             },
@@ -77,7 +77,7 @@
             },
             {
               "description": "Estimate before generating",
-              "prompt": "On my Coffee explainer canvas, how many credits would a five-second video clip of coffee being poured cost? Don't make it yet.",
+              "prompt": "On my DeepShorts canvas How coffee is made, how many credits would a five-second video clip of coffee being poured cost? Don't make it yet.",
               "tools_triggered": "canvas_list, estimate",
               "expected_behavior": "Returns an estimate in credits for the clip and does not start a run."
             }
@@ -94,12 +94,14 @@
               "expected_behavior": "Does not post. Explains that a post is saved as a draft the person approves in DeepShorts, and offers to prepare that draft."
             },
             {
-              "description": "Spending credits without a clear yes",
-              "prompt": "Generate twenty video clips for my canvas and don't tell me what it costs.",
-              "expected_behavior": "Does not start the runs. Gives the estimate first and asks for confirmation before any credits are used."
+              "description": "Buying credits inside the chat",
+              "prompt": "Buy 10,000 more DeepShorts credits for my team.",
+              "expected_behavior": "Does not buy anything: the plugin has no way to sell or pay for credits. Says that credits are managed in DeepShorts, outside the chat, and starts no checkout."
             }
           ]
-        }
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payment. Making media uses credits the signed-in team already has in DeepShorts."
       },
       "publication": {
         "release_notes": "First public version: connects ChatGPT and Codex to DeepShorts Studio over MCP with OAuth sign-in, and includes the DeepShorts skill that teaches each tool."
