@@ -28,7 +28,7 @@ Part of the `canvas` skill. In the text you edit, nodes and links go by name; th
   memory. A slice of a line is fine when it is unique.
 - All edits in one call are matched against the same text, must not overlap, and apply together
   or not at all: one change, your `message`.
-- Up to 50 edits a call. For many similar nodes, write a `canvas_script` instead
+- Up to 50 edits a call. For many similar nodes, write a `studio_script` instead
   (`references/scripts.md`).
 - New recipe nodes are Drafts: a plan. Nothing is charged until they run.
 - A node never run (`state="draft"`, no `v`) changes its recipe at once. A node that has run (it
@@ -126,7 +126,7 @@ group per kind of thing inside a step (by source, by asset type, by scene).** Ad
 plain name) before you put anything in it; add a step in the middle only when the work needs it,
 never a new canvas.
 
-**Add a stage or a group with `canvas_script`** (`canvas.addStage("Audio")`,
+**Add a stage or a group with `studio_script`** (`canvas.addStage("Audio")`,
 `canvas.addGroup("Music", { stage: "Audio" })`, then `canvas.add(...)` into it): it needs no
 anchor, so it lands even when someone else is adding theirs at the same moment. A `canvas_edit`
 anchored on the canvas's last lines (`  </group>\n</stage>\n</canvas>`) breaks on a shared
@@ -135,7 +135,7 @@ after their stage. If you use `canvas_edit`, anchor on your own stage's or group
 the end of the canvas while others work on it.
 
 ```text
-canvas_script({canvas: "s_k3f9qm2t", source: `
+studio_script({canvas: "s_k3f9qm2t", source: `
 canvas.addStage("Audio");
 canvas.addGroup("Music", { stage: "Audio" });
 canvas.add("audio", { group: "Music", name: "music", recipe: { tool: "generate_music", model: "music_v2_5", prompt: "Calm lo-fi piano", settings: { length_ms: 30000 } } });
@@ -181,7 +181,7 @@ Unsorted, before its groups). A `<group>` line outside any
   each group's stage is the `<stage>` block it sits in and its place is its order there. Cut a
   `<group>` block (with its nodes) and paste it in another stage to move the group. That needs
   every node line in full (a shortened prompt is refused), so it is for small or empty blocks. To
-  move a stage, or a group that holds nodes, use `canvas_script`:
+  move a stage, or a group that holds nodes, use `studio_script`:
   `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`.
 - **Delete**: a stage must have no groups and a group no nodes. Delete the inner lines in the same
   call (or move them out first). An empty one goes with both its lines, open and close.

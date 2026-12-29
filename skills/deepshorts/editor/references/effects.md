@@ -179,10 +179,10 @@ list**, in draw order: each effect as `{id, type, params}`, with `disabled: true
   brings both back). Moving it up or down, or turning it off, keeps them (an effect that's off keeps
   its keyframes, hidden).
 - `clip.update` doesn't check settings as `effect.add` does: copy them from what the effect has.
-  Settings aren't printed; read them with a script that only logs (it lands nothing):
+  Settings aren't printed; read them with a script that only reads (it changes nothing):
 
 ```text
-doc_script({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "Read the photo's effects", source: "function render({ video, log }) { log(JSON.stringify(video.open().item('it_photo').clip.effects)) }"})
+studio_script({canvas: "s_k3f9qm2t", source: "const v = await editor.open('n_e4t7k2vb'); return v.item('it_photo').clip.effects"})
 ```
 
 Take the lens off and make the soft blur lighter, keeping it first:

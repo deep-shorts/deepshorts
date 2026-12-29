@@ -5,7 +5,7 @@ description: Start here. What DeepShorts Studio is for, who it serves, the worki
 
 # DeepShorts Studio
 
-Version 1.0.14. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.15. In an installed copy (a plugin or a skills folder): if the first two digits of the
 DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
@@ -114,9 +114,8 @@ the examples in these skills pass it, as you must.
    quietly undo a person's edit.
 3. **Drafts cost nothing.** A recipe placed on a node is a Draft until it runs. Place the whole
    plan, check it, then run. A run follows the links and reuses what is already Ready. When you
-   already know three or more changes and nobody has to answer between them, make them in one
-   `canvas_script`, not one call each; with a timeline or a picture among them, or a wait for what
-   is made, in one `studio_script` (see `canvas`).
+   already know three or more changes, make them in one `studio_script`, not one call each: nodes,
+   timelines and pictures together, and it can wait for what is made (see `canvas`).
 4. **Spend credits well.** Check a cheap step (the script, one image) before the costly steps
    built on it. The same recipe and inputs never charge twice; ask for a new take (`fresh: true`)
    only when you want a different result. Ask the price
@@ -174,10 +173,10 @@ from doing what they asked, do what they asked and mention the conflict.
 
 | Guide | Read before |
 |---|---|
-| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `canvas_script`, `studio_script` (its `references/studio-scripts.md`), `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_look`, `run`, `run_wait`, `run_status`, `run_cancel`; and, when the person asks about comments, its `references/comments.md`: `comment_list`, `comment_read`, `comment_reply`, `comment_resolve` |
+| `canvas` | Always, first (and `references/links.md` before giving the person a link): `canvas_view`, `canvas_edit`, `studio_script` (its `references/studio-scripts.md`; every script, a timeline's and a picture's too), `canvas_changes`, `node_find`, `node_read`, `node_write`, `upload_media`, `node_ask`, `node_show`, `node_look`, `run`, `run_wait`, `run_status`, `run_cancel`; and, when the person asks about comments, its `references/comments.md`: `comment_list`, `comment_read`, `comment_reply`, `comment_resolve` |
 | `flavors` | Running a flavor, before reading one (and `canvas_create` with one): the rules every run shares (the person's words first), its Input node, what it fixed, its scripts, its checkpoints |
 | `image` | The `generate_image`, `upscale_image` and `extract_frame` recipes; segment boxes |
-| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `doc_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_look` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
+| `image-editor` | Image Editor nodes (`<image-editor name="cover" />` in a group): covers, posters, thumbnails and slides made of layers with real, editable words: `doc_print`, `studio_script`, `doc_edit`, `doc_check`; looking at its Draft (`node_look` with `looks`); rendering it to a picture, which makes the version (`run` it, read as `@cover`) |
 | `video` | The `generate_video`, `generate_avatar` and `remove_background` recipes |
 | `speech` | The `generate_speech` recipe: voices, models, several speakers |
 | `captions` | A voice's own captions (`captions` on its recipe, `@voice.captions`), the `transcribe` recipe and Caption nodes (word ids); caption styles: picking one for a track or a segment, writing a new one |
@@ -185,7 +184,7 @@ from doing what they asked, do what they asked and mention the conflict.
 | `library` | `library_search` (list), `library_get` (one whole), `library_view` (a graphic's code, a track's every beat), `library_use`, `library_save` (an item or a look, with its description) and `library_upload` (saving to the Library, only when asked) |
 | `research` | Any web research (your own search first; `web_search`, `web_scrape`); keeping findings with their sources |
 | `graphics` | Code nodes (motion graphics and caption styles): the Library first, `doc_print`, `doc_edit`, `doc_check`, `doc_history`; no frames of a graphic yet (`doc_check`), rendering a graphic into its own outputs, which makes its version (`run` renders `video`, read as `@card.video`; a PNG `still` by its name), lip sync on a voice (`references/lipsync.md`) |
-| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `doc_script` for bulk edits; rendering one makes its version, with its captions (`run` renders `video`, its other outputs by name with `only`, set with `node_write`: an mp3, another size, a scene or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
+| `editor` | Timelines (`<timeline name="edit" />` in a group): `doc_print`, `doc_edit`, `doc_check`, `doc_history`, and `studio_script` for bulk edits; rendering one makes its version, with its captions (`run` renders `video`, its other outputs by name with `only`, set with `node_write`: an mp3, another size, a scene or frame rate; read as `@edit.video`); cutting a recording by its words (the `cut` recipe, the Cut view) |
 | `posting` | Posting nodes (the `post` tool): sending finished work to Instagram (Reel, post, carousel) or the org's webhook, the account, the caption, when it goes; only a person sends it |
 | `agents` | `agent_start`, `agent_message`, `agent_wait`, `agent_stop` and the `agent` recipe |
 | `skills` | `skill_search`, `skill_get`: finding and applying a writing, visual, motion, sound or editing skill, a brand kit or design system |

@@ -83,10 +83,10 @@ styles"): it draws one segment at a time in the captions' box. On the `<captions
   it isn't a caption style. Pick another or fix the node. A style that fails while playing leaves
   only its segment blank in the editor, and stops a render (naming the style and the segment).
 
-In a `doc_script` the same is `v.op("caption.setGraphic", {…})`, `v.op("caption.setSegmentGraphic",
+In a `studio_script` the same is `v.op("caption.setGraphic", {…})`, `v.op("caption.setSegmentGraphic",
 {…})` and `v.op("code.pinSegment", {…})`: a script gets the captions' words, so clearing a
-segment's style and pinning by place work there as in `doc_edit`, and `kit.node` of a Caption
-node gives each word its `id`.
+segment's style and pinning by place work there as in `doc_edit`, and a Caption
+node's `words` give each word its `id`.
 
 ## Captions follow their recording
 

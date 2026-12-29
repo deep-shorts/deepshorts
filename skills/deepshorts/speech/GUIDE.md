@@ -14,7 +14,7 @@ A voice-over is a node with a `generate_speech` recipe (read `canvas` first). Sp
   <audio name="voiceover" tool="generate_speech" model="eleven_v4" voices={[{voice_id: @narrator, text: "{@script}"}]} language="hi" />
 ```
 
-In a `canvas_script` a node goes by its id, in the words too:
+In a `studio_script` a node goes by its id, in the words too:
 `settings: { voices: [{ voice_id: "@n_v8k2m4qa", text: "{@n_8t3kq7w2}" }], language: "hi" }`.
 
 | Setting | Notes |

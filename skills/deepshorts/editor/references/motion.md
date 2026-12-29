@@ -19,7 +19,7 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "Photo pushes in sl
     {id: "it_photo/transform.scale#2", atMs: 4000, value: [1.12, 1.12]}]}]}}}]})
 ```
 
-In a `doc_script`, `v.item(id).animate("transform.scale", [{at: 0, value: [1, 1], ease: "cubic-out"}, {at: 4000, value: [1.12, 1.12]}])`
+In a `studio_script`, `v.item(id).animate("transform.scale", [{at: 0, value: [1, 1], ease: "cubic-out"}, {at: 4000, value: [1.12, 1.12]}])`
 does the same for scale, opacity and volume. A key's `ease` is the curve to the next key: `ease`, `quad`,
 `cubic`, `sin`, `circle`, `exp`, `bounce`, `back` or `elastic` with `-in`, `-out` or `-in-out`
 (`"sin-in-out"`), or `"linear"`, the default; any other name is refused. `hold: true` keeps the value
@@ -38,7 +38,7 @@ doc_edit({canvas: "s_k3f9qm2t", node: "n_e4t7k2vb", message: "The music fades ou
   {name: "keyframe.upsert", args: {itemId: "it_music", property: "audio.volume", atMs: 16550, value: 0}}]})
 ```
 
-In a `doc_script`, `clip.animate('audio.volume', [{at: 15600, value: 0.4}, {at: 16600, value: 0}])`, on
+In a `studio_script`, `clip.animate('audio.volume', [{at: 15600, value: 0.4}, {at: 16600, value: 0}])`, on
 the clip's own clock (0 is its start), where the end itself is fine. The bed `v.music()` places
 already fades out over its last second (`fadeOutMs` changes it). Trim first, then fade: a later
 trim doesn't move the keys.

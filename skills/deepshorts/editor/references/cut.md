@@ -55,19 +55,16 @@ same timeline.
 
 **After it's made, change the cut, never re-run it.** Running `cut` again replaces everything
 changed since, so it asks first (NEEDS_CONFIRM: ask the person). To strike, restore or set a pause,
-use the Cut view's own operations in a `doc_script`. `words` is `kit.node(...)` of the Caption node
+use the Cut view's own operations in a `studio_script`. `words` is the handle of the Caption node
 the cut was made by (its `words` input, here `@words`), the node itself, never its content or
 another transcript; word numbers are as in that node, from 0:
 
 ```js
-function render({ video, kit }) {
-  const v = video.open()
-  const words = kit.node('words')
-  v.cut.strike(words, 41, 52)        // take words 41-52 out, and what's between them
-  v.cut.restore(words, 17, 17)       // bring word 17 back
-  v.cut.pause(words, 63, 300)        // the pause after word 63 plays 0.3 s ("keep": all of it)
-  return v
-}
+const v = await editor.open("n_c7t2k9vb")   // @cut
+const words = canvas.node("n_d7q4h2yn")     // @words
+v.cut.strike(words, 41, 52)        // take words 41-52 out, and what's between them
+v.cut.restore(words, 17, 17)       // bring word 17 back
+v.cut.pause(words, 63, 300)        // the pause after word 63 plays 0.3 s ("keep": all of it)
 ```
 
 The cut stays Live until a render makes the version. Two people talking over each other share the recording: a strike over one voice

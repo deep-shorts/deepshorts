@@ -339,7 +339,7 @@ Hindi captions in Devanagari unless the creator writes Hinglish captions in Lati
 A flavor's form can let the person pick the caption style: a `caption-style` variable (usually
 `caption_style`) holds a caption style's ref (a Library one, `ds://library/<its id>`, or a
 canvas graphic node's), and a track follows it through its graphic's `ref`. In a script:
-`v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })` (a choice of the
+`v.captions({ style: v.choice('caption_style', canvas.node("n_…")) })` (a choice of the
 canvas's caption style graphic node), or `v.captions({ style: "ds://library/<its id>" })` for a
 fixed one, with `inputs`, `text` and `keywords` as `caption.setGraphic` takes them. In the text,
 a bound track prints its `ref` as the binding: keep it as printed. Binding by hand is the op

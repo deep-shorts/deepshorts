@@ -1,8 +1,8 @@
 # The text view in full
 
 Part of the `canvas` skill. The canvas as text: one line per node, changed with `canvas_edit`.
-In this text, nodes and links go by name. Everywhere else you write (tool arguments, the
-`canvas_script` SDK) a node goes by its id, the `id` on its line.
+In this text, nodes and links go by name. Everywhere else you write (tool arguments, a
+script) a node goes by its id, the `id` on its line.
 
 ## Grammar
 
@@ -79,7 +79,7 @@ made.`, the same for a group); an id can't change (`a stage's id can't change: l
 is.`); one id on two lines is refused (`st_… is on two lines: a stage has one line.`). A `<group>`
 line outside any `<stage>` is refused (`a group goes inside a <stage>: add a stage first, or put it
 in one of …`). Moving a block moves it: a stage's place is its order in the text, a group's stage is
-the `<stage>` block it sits in (to move a stage, or a group that holds nodes, use `canvas_script`: `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`). An empty stage or group prints its open and close lines like any other (`<stage name="Publish" id="st_…">`, then `</stage>`): add into it by its open line, and take out both lines to delete it. A stage must have no groups and no nodes, and a group no nodes, to be deleted.
+the `<stage>` block it sits in (to move a stage, or a group that holds nodes, use `studio_script`: `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`). An empty stage or group prints its open and close lines like any other (`<stage name="Publish" id="st_…">`, then `</stage>`): add into it by its open line, and take out both lines to delete it. A stage must have no groups and no nodes, and a group no nodes, to be deleted.
 
 A node line straight inside a `<stage>` (one level in, before the stage's groups, no `<group>` line)
 is one of the stage's **Unsorted** nodes. Add one there (anchor on the stage's open line), or move a

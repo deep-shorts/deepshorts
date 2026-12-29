@@ -186,30 +186,30 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 (DeepShorts' own in-app agent starts a flavor with its scripts' headers and its setup already
 in its first read; over MCP they are files you read as below.)
 
-A flavor may ship scripts in `scripts/`: `*.canvas.js` for `canvas_script`, `*.timeline.js` for
-`doc_script` on a timeline, `*.image.js` for `doc_script` on an Image Editor node, `*.studio.js` for
-`studio_script` (the canvas and its timelines and pictures in one: `canvas`,
-`references/studio-scripts.md`). `skill_get` lists each in `files`; read one with `skill_get({skill, file:
-"scripts/setup.canvas.js"})` for the header DeepShorts writes (when to use it, each param, how to
-run it as is), and add `code: true` for its code. Read the header when a step might use it; read the
-code only to adapt it. When its `@use` fits the step:
+A flavor may ship scripts in `scripts/`, `{name}.studio.js`, run with `studio_script` (the canvas and
+its timelines and pictures in one: `canvas`, `references/studio-scripts.md`). `skill_get` lists each in
+`files`; read one with `skill_get({skill, file: "scripts/setup.studio.js"})` for the header DeepShorts
+writes (when to use it, each param, how to run it as is), and add `code: true` for its code. Read the
+header when a step might use it; read the code only to adapt it. When its `@use` fits the step:
 
 ```text
-canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params: {research: false}})
+studio_script({canvas, script: "ev-price-breakdown/scripts/setup.studio.js", params: {research: false}})
 ```
 
 - Pass only the params you mean to change; the others take their defaults. A required one must be
   given. A wrong one is refused with what the script takes: fix the params and call again.
+- One that waits for its runs needs a `budget`, and may stop for your look (`review`) or the person's
+  answer (`needs input`): do what its `state` asks, then `resume`.
 - Run it as is, or write your own from it (`source`) when this canvas needs something it doesn't
   do: it's a starting point.
 - Line numbers in a refusal count from the first line of `code`, never the comment.
 - The page names a script where a step uses it with a tag, `[@setup](ds://script/setup)`: that's
-  the file `scripts/setup.canvas.js` in `files`. The tag only points;
+  the file `scripts/setup.studio.js` in `files`. The tag only points;
   run the script by its `script` name, with the params this canvas needs.
 - **A remix's scripts are its chain's**: its own and its base's, down the chain, the nearer
   flavor's winning by name (a remix's `setup` replaces its base's). A base's tag in the flattened
   page points at the base's file. A file taken from a base lists `from`: read it with that
-  skill (`skill_get({skill: from, file})`), and its "run it as is" names that flavor; the remix's own name works too (`remix-slug/scripts/setup.canvas.js` runs the
+  skill (`skill_get({skill: from, file})`), and its "run it as is" names that flavor; the remix's own name works too (`remix-slug/scripts/setup.studio.js` runs the
   base's `setup` when the remix has none).
 - A run by name reads the version the canvas runs: its Input node's (the current draft for a
   canvas that tries the draft, else the published version it ran, even after a republish);
@@ -222,7 +222,7 @@ canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", par
   published version (DeepShorts doesn't record which base version a remix was published
   against). If a base script refuses params the page asks for, read the base with `skill_get`
   and follow what it takes now.
-- Scripts sit straight in `scripts/` with lowercase names: `scripts/setup.canvas.js` is `setup`.
+- Scripts sit straight in `scripts/` with lowercase names: `scripts/setup.studio.js` is `setup`.
 - The start's flavor read lists its scripts in `files` (no code): read one's header, then its
   code (`code: true`, with `skill: from` for a base's), when you mean to run or adapt it.
 
@@ -277,9 +277,11 @@ thinking between them:
 5. **Part 3, the edit**: the timeline, then its render (`run` it: a timeline
    renders itself, `editor`; there's no render tool).
 
-Run each part as its own `canvas_script` call, with `run(...)` at the end naming what that part
+Run each part as its own `studio_script` call, with `run(...)` at the end naming what that part
 runs, then wait for it and read what came back before the next part (`canvas` skill,
-`references/scripts.md`). A part of a few nodes can be `canvas_edit` edits instead.
+`references/studio-scripts.md`). Parts with nothing for you to write between them go in one script,
+with `await run(...)` and a `review` where you want to look. A part of a few nodes can be `canvas_edit`
+edits instead.
 
 For a part done with `canvas_edit`, a script's `canvas.add(...)` as a line:
 
@@ -327,7 +329,7 @@ skill_search({type: "flavor", query: "ev price"})
 skill_get({skill: "ev-price-breakdown"})
 → {id: "fl_r7t2k9wc", slug: "ev-price-breakdown", name: "EV price breakdown", type: "flavor", version: 3,
    body: "# EV price breakdown\n…",
-   files: [{path: "scripts/setup.canvas.js", size: 1140}, {path: "setup.json", size: 820}],
+   files: [{path: "scripts/setup.studio.js", size: 1140}, {path: "setup.json", size: 820}],
    more: "Read a file with skill_get file: …",
    inputs: ["`car_and_price` (Car and price): text, required. The car and its on-road price.",
             "`video` (Your take): file: video, required.",
@@ -336,8 +338,8 @@ skill_get({skill: "ev-price-breakdown"})
           {skill: "sk_h3n8q2wd", name: "Example brand"},
           {skill: "skill://editor", name: "…", builtin: true}]}
 
-skill_get({skill: "ev-price-breakdown", file: "scripts/setup.canvas.js"})
-→ {…, file: {name: "setup", path: "scripts/setup.canvas.js", kind: "canvas", tool: "canvas_script",
+skill_get({skill: "ev-price-breakdown", file: "scripts/setup.studio.js"})
+→ {…, file: {name: "setup", path: "scripts/setup.studio.js", kind: "studio", tool: "studio_script",
    header: "/** … @use At the start: … params … */"}}
 ```
 
@@ -389,7 +391,7 @@ from the flavor at the version that node records. The steps:
    right now, or when you run with nobody to answer you (`canvas`, `references/nodes.md`).
 7. **Run it** by **This run**'s rules: read `@inputs` and the person's words, say the plan, then
    run its setup script by name
-   (`canvas_script({canvas, script: "ev-price-breakdown/scripts/setup.canvas.js", params})`) and
+   (`studio_script({canvas, script: "ev-price-breakdown/scripts/setup.studio.js", params})`) and
    follow the page, reading each pointed skill when its step comes.
 
 ## Remixes

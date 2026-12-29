@@ -15,7 +15,7 @@ still.
   <image name="scene_1" tool="generate_image" model="gemini-nano-banana-3" prompt="A young professional at a Mumbai café table, laptop open to a loan calculator, warm morning window light, 35mm, shallow depth of field" aspect_ratio="9:16" resolution="2K" reference_images={[@hero]} />
 ```
 
-That line is for `canvas_edit`. In a `canvas_script` the same image is a recipe, its attributes under
+That line is for `canvas_edit`. In a `studio_script` the same image is a recipe, its attributes under
 `settings` and nodes by id:
 
 ```js

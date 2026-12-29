@@ -224,7 +224,7 @@ skill_save({markdown: "…Open with [@Word swap · Staircase, red](ds://li_c4fy3
 skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n…",
   files: [{path: "references/look.json", content: "{\"accent\": \"#EAB308\"}"},
           {path: "references/look.png", fromUrl: "<a node's outputs.image.url>"},
-          {path: "scripts/setup.canvas.js", content: "/**\n * @use At the start…\n */\n…"},
+          {path: "scripts/setup.studio.js", content: "/**\n * @use At the start…\n */\n…"},
           {path: "references/old.md", remove: true}]})
 ```
 
@@ -232,7 +232,7 @@ skill_save({skill: "numbered-tips-reel", baseVersion: 1795…, markdown: "---\n�
 |---|---|---|
 | Notes, a look, a list | `references/*.md`, `.txt`, `.json` (up to 1 MB) | `content`, or `fromUrl` |
 | A picture (2 MB), a sound or a video (10 MB) | `references/*.png`, `.jpg`, `.webp`, `.gif`, `.mp3`, `.wav`, `.mp4`… | `fromUrl`, or `fromUpload` for a JPEG, PNG, WebP, MP4, MOV, WebM, MP3, WAV or M4A on the person's computer (`upload_media` on any of their canvases, as in `canvas`) |
-| A script | `scripts/{name}.canvas.js`, `.timeline.js` or `.image.js` | `content` |
+| A script | `scripts/{name}.studio.js` | `content` |
 | A motion graphic | `references/{name}.graphic.tsx` (200 KB) | `content` |
 | A look's helpers (Motion graphics, Design systems), one at most | `references/{slug}.helpers.tsx` (64 KB) | `content` |
 
@@ -258,10 +258,13 @@ as a file in `scripts/`:
   for one node or one run: that's one `canvas_edit` line or one `run`, written in the page. Keep
   a flavor's scripts few. A setup script may lay out the whole pipeline as Drafts linked to each
   other, so each later step is only a `run`.
-- **The kind is in the file name**: `setup.canvas.js` runs with `canvas_script`,
-  `first-cut.timeline.js` with `doc_script` on a timeline, `poster.image.js` with `doc_script` on an
-  Image Editor node. Nothing else goes in `scripts/`, and no folders: each
-  script sits straight in it, its name lowercase (`setup`, `first-cut`, `v1.2`).
+- **It is `scripts/{name}.studio.js`**, run with `studio_script`: plain statements for the canvas, its
+  timelines and its pictures (`canvas`, `references/studio-scripts.md`). Nothing else goes in
+  `scripts/`, and no folders: each script sits straight in it, its name lowercase (`setup`,
+  `first-cut`, `v1.2`).
+- Nothing runs a `.canvas.js`, `.timeline.js` or `.image.js` file: read it, and rewrite it as `.studio.js`.
+- **It may do several steps**: wait for its runs, stop for the agent's look (`review`) and ask the
+  person. Say in the page when it waits: the call then needs a `budget`.
 - **Start it with this comment**, `@use` first (one line: when to use it), then one `@param` per
   value the next run may change, no brackets for a required one:
 
@@ -278,16 +281,14 @@ if (params.research) { /* … */ }
 
 - Types: `boolean`, `number`, `string`, `text` (a long text such as a prompt), `string[]`,
   `number[]` (default like `[scenes=[]]`), choices (`"a"|"b"`), `node` or `node:image` (a node,
-  no default). The code reads them as `params.research`; a timeline script's function takes
-  `{ video, kit, params, log }`, a picture's `{ image, kit, params, log }`, where a `node` param is
-  the node: `image.picture("photo", kit.node(params.photo))`.
+  no default). The code reads them as `params.research`; a `node` param is the node itself:
+  `await editor.open(params.edit)`, `image.picture("photo", params.photo)`.
 - **Defaults that make it work as is**: a run with no params should do the usual thing.
 - The flavor's check validates it: a missing `@use`, an unknown type, a default that doesn't fit
   its type, no code, or another kind of file in `scripts/` is a problem to fix before publishing.
 - **Tag it in the step that uses it**: the page writes `[@setup](ds://script/setup)` for
-  `scripts/setup.canvas.js` (its name: the file name without the folder and kind). The tag only
-  points: no params in it. Names are unique across kinds (`setup.canvas.js` and
-  `setup.timeline.js` can't both be there), and a tag to a name with no script is a problem.
+  `scripts/setup.studio.js` (its name: the file name without the folder and `.studio.js`). The tag only
+  points: no params in it. A tag to a name with no script is a problem.
 
 ### Graphics it ships
 

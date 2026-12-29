@@ -65,7 +65,7 @@ the cut. A type whose Global sound this environment hasn't published yet starts 
     part of a longer sound; left out, the whole sound.
   - A new type keeps a sound you chose or turned off; a starting sound becomes the new type's.
 - **Script:** `scene.transition('paper-tear', { sound: null })`, or `{ sound: { src:
-  kit.node('rip'), volume: 50, in: 0.1, out: 0.6 } }` (`src` a node or a `ds://` link; `volume`
+  canvas.node("n_r1p4x7k2"), volume: 50, in: 0.1, out: 0.6 } }` (`src` a node or a `ds://` link; `volume`
   0 to 100; `in` and `out` in seconds). Left out, the type's own.
 - **Text:** `transition={{ ref: "paper-tear", sound: { src: "rip", volume: 50, in: 0.1, out: 0.6
   } }}`, `src` named as the header's media are; `sound: null` turns it off. The print leaves out a

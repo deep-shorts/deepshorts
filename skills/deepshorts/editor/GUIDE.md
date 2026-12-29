@@ -1,6 +1,6 @@
 ---
 name: editor
-description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and doc_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
+description: The timeline editor on a DeepShorts canvas - a timeline node (`<timeline name="edit" />`) read and changed with the document tools (doc_print, doc_edit, doc_check, doc_history) and studio_script for bulk edits; layers (the first track listed is on top), volume 0 to 100, a clip's box, keyframes, easing and masks, effects on pictures and videos and their keyframes (blur, colour fix, green screen), Library motion graphics; what a clip may point at; rendering it (run renders video and makes the version; outputs for a size, a scene, an MP3; @edit.video); the quality bar (in sync with the words, smooth, restrained), tracks and mixing; cutting a recording by its words with the cut tool (paces, retakes and fillers, the Cut view, changing a cut, its captions from @cut.video); a render's captions (CC, @edit.video.captions); word links, cues, segment pins and caption style graphics; cuts on beats (v.beats); references for its text and scripts. Read when a timeline is attached or you assemble or change an edit.
 metadata:
   taggable: "true"
 ---
@@ -21,7 +21,7 @@ can swap any piece.
 ## Start one
 
 Add a `<timeline>` line with `canvas_edit`, in the group it belongs to, with a name and nothing
-else (a script adds one with `canvas.add("code", {group, name: "edit", variant: "timeline"})`):
+else (a script adds one with `canvas.add("timeline", {group, name: "edit"})`):
 
 ```text
 canvas_edit({canvas: "s_k3f9qm2t", message: "Added the edit", edits: [{
@@ -41,23 +41,22 @@ on a timeline is refused: its content is its document's.
 | `doc_edit(node, message, ops)` | Operations `{name, args}` for exact values (a clip's start, a track's volume, the background: `{name: "canvas.update", args: {patch: {background: "#0E0E12"}}}`). They stand on your read mark (or `rev`). The ids are the print's `item_…`: an op that asks for a `clipId` takes an item's id too, and changes its clip |
 | `doc_check(node, edits or ops?)` | The timeline's problems now; with edits or ops, tried and thrown away |
 | `doc_history(node)` | What others changed since your last read |
-| `doc_script(node, source \| script, message, params?)` | Bulk edits (many clips or scenes, one change) or reading with `log` (no ops: nothing lands); one or two changes: `doc_edit`. Your own, or a shipped `.timeline.js` by name |
+| `studio_script(source \| script, message, params?)` | Bulk edits (many clips or scenes) or reading in bulk (`log`), with `const v = await editor.open(node)`; one or two changes: `doc_edit` |
 
 1. `doc_print` the timeline (the first time, read `references/timeline-text.md`). Times are
    seconds, inside a scene from the scene's start; `in` and `out` are on the source; a track
    outside every scene runs over them all, timed from the video's start.
 2. Change it: text edits first (copy `old` from the print, change it); operations when you need
    an exact value. Several changes in one call land as one change.
-3. `doc_check`: fix every error; read each warning. Edits and scripts answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`; `more` counts the rest): no need to print again after an edit.
+3. `doc_check`: fix every error; read each warning. Edits answer only new problems (`openProblems` counts the rest; `doc_check` lists all) and what changed (`changed`: each clip's id, track, times, name or words; `removed`; `more` counts the rest): no need to print again after an edit. After a script, print what you changed.
 4. Look where `doc_check` points (`node_look` with its `atMs`), or at what you changed
    (`changed: true`); fix what you see. Never render only to look.
 5. Render (`run` it) when the person should see it as a version, or `node_show` it to them.
 
 The text in full (elements, attributes, what an edit means): `references/timeline-text.md`. Every operation by name, with the arguments of the common ones: `references/ops.md`. A refused edit says which one ("Edit 3 of 5") and what is wrong.
-Scripts: `references/scripts.md` (`kit.node` reads the canvas's nodes: a video, its transcript's
-words to cut by, a Library caption style; `v.beats`, a song's beats to cut on).
-Placing nodes as you add them, pictures that aren't made yet (`CLIP_NODE_NOT_MADE` until they
-are), or waiting for a voice: `studio_script` (`canvas`, `references/studio-scripts.md`).
+Scripts: `references/scripts.md` (scenes, cutting by a transcript's words, captions, `v.beats`).
+The same script can add the nodes it places, place pictures that aren't made yet
+(`CLIP_NODE_NOT_MADE` until they are) and wait for a voice: `canvas`, `references/studio-scripts.md`.
 
 ## When it's refused
 
@@ -80,7 +79,7 @@ timeline uses this canvas's nodes or library items."
   style shows in the editor and its preview at once; nothing in the document is rewritten.
 - **A render pins.** It resolves each followed ref to the version it used and records them with
   the video; the same request with the same versions answers the video already made.
-- **To keep a version, name it:** `kit.node('x', { version: N })` writes `ds://node/<id>@N`. A
+- **To keep a version, name it** in the ref: `ds://node/<id>@N`. A
   person does the same with **Keep this version** on a clip (a pin mark shows it) and undoes it
   with **Unpin**. Edits made before keep their `@N` refs and still work.
 - **A node deleted from the board** leaves its clip in place, and the check names it. A node with
@@ -95,8 +94,8 @@ a moment (an image, a clip, the voice-over) is a plain clip, never a variable. U
 `caption_style` (type `caption-style`) and `music` (type `audio`).
 
 ```js
-v.music(v.choice('music', kit.node('music')))
-v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })
+v.music(v.choice('music', canvas.node("n_m7u2s5ic")))
+v.captions({ style: v.choice('caption_style', canvas.node("n_s4y8k3wd")) })
 ```
 
 `caption_style` holds a caption style (a canvas graphic node holding one, or a Library one by
@@ -187,16 +186,15 @@ transcribed has no words there, and the run's node `note` says so (where they co
 giving it words: `references/rendering.md`). Fix words where they're held (the voice or the
 Caption node), never in a render's captions. The person reads them with **CC** on the player.
 
-**Burned captions from a render's own words** (an edit over the cut's render): in `doc_script`,
-a timeline's rendered output reads as a Video node does, its captions as `words`
-(`kit.node('cut').outputs.video`), and its ref is what `captions` takes, so the caption lane reads
-the render's captions directly (no Caption node):
+**Burned captions from a render's own words** (an edit over the cut's render): in a script,
+another timeline's render reads as a video does, its captions as `words`, and `captions` takes it, so
+the caption lane reads the render's captions directly (no Caption node):
 
 ```js
-const cut = kit.node('cut').outputs.video
+const cut = v.kit.node("n_c7t2k9vb").outputs.video   // @cut's render
 const src = v.source(cut, { durationMs: cut.durationMs, transcript: cut.words, captions: cut })
 // … scenes over src, word ranges by the captions' word numbers …
-v.captions({ style: v.choice('caption_style', kit.node('caption_style')) })   // the canvas's caption style, as it is
+v.captions({ style: v.choice('caption_style', canvas.node("n_s4y8k3wd")) })   // the canvas's caption style, as it is
 ```
 
 `graphic` is required on a new `<captions>` line, its `ref` a caption style graphic by the name
@@ -233,7 +231,7 @@ plays (one scene on a `magnetic` track, ripple edits, the person's **Cut view**)
 Run `@cut` once: the run's version is the cut, saved. **After it's made, change the cut, never
 re-run it**: running `cut` again replaces everything changed since, so it asks first
 (NEEDS_CONFIRM: ask the person). Strike, restore or set a pause with `v.cut.strike`,
-`v.cut.restore` and `v.cut.pause` in a `doc_script` (`references/cut.md`).
+`v.cut.restore` and `v.cut.pause` in a `studio_script` (`references/cut.md`).
 
 Render the cut once it's made, as any timeline, with its captions asked for (`node_write`
 `outputs: {video: {captions: true}}`): `run` `@cut` with `only: "video"` (never a plain run of
@@ -587,7 +585,7 @@ refused and what the check says: `references/caption-graphics.md`.
 
 | The person asks | Do |
 |---|---|
-| "Cut the intro", "drop the part about X" (talking head) | On a cut: `v.cut.strike(words, from, to)` in a `doc_script`. Not cut yet: the `cut` tool with those words in `remove` (`asked`) |
+| "Cut the intro", "drop the part about X" (talking head) | On a cut: `v.cut.strike(words, from, to)` in a `studio_script`. Not cut yet: the `cut` tool with those words in `remove` (`asked`) |
 | "Tighter" | A pace (`tight`, then `fast`) on a cut not changed by hand yet; else `v.cut.pause` on the long pauses. Never cut words on your own |
 | "Swap the music" | Place another music node (see `music-and-sound`, `library`), point the Music clip at it. Cuts made on the old song's beats don't move: cut the video again (`references/scripts.md`, "Cutting on the music's beats") |
 | "Bigger title", "brand colours" | Change the graphic's values, not its code, where the timeline allows |

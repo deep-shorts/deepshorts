@@ -1,6 +1,6 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with canvas_script (a short JavaScript, one change; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
+description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with studio_script (one short JavaScript for the canvas, its timelines and its pictures, that can wait for runs, stop for your look and ask the person; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
 ---
 
 # The canvas
@@ -15,8 +15,8 @@ tool, a model, its settings and links), and **versions**: every change makes a n
 
 You see the structure as text and change it with exact text edits, like editing a file. Each node
 line shows its id. The text view names nodes and links by name; everything else you write (tool
-arguments, the `canvas_script` SDK) names a node by its id, the `id` on its view line. In a tool
-argument, a name only one node has is taken as that node; the SDK refuses a name, with the id to
+arguments, a script) names a node by its id, the `id` on its view line. In a tool
+argument, a name only one node has is taken as that node; a script refuses a name, with the id to
 use. The id stays the same when someone renames the node. A new line you add has no `id` (nor
 `state` or `v`): it gets them when it is made, and any copied from another line is left out.
 
@@ -24,7 +24,7 @@ use. The id stays the same when someone renames the node. A new line you add has
 |---|---|
 | See stages, groups, nodes, recipes, links, states | `canvas_view` |
 | Place, change, link, rename, move, delete nodes; rename, move or delete stages and groups | `canvas_edit` |
-| Add a stage or a group (others may be adding theirs too) | `canvas_script` with `canvas.addStage(...)`, `canvas.addGroup(...)` |
+| Add a stage or a group (others may be adding theirs too) | `studio_script` with `canvas.addStage(...)`, `canvas.addGroup(...)` |
 | Read a node's content (a script, a JSON), a file's link, who made a version | `node_read` |
 | Write a node's content, bring in a file, go back to an old version | `node_write` |
 | Run Drafts and what they need; change a recipe that has run | `run`, or `run: true` on `canvas_edit` |
@@ -428,44 +428,43 @@ node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [500, 6000, 12000
 node_look({canvas, node: "n_eeeeeeee", render: "rd_…", atMs: [6000], area: "60,1500,420,200"})
 ```
 
-## Bulk changes: canvas_script
+## Bulk changes: studio_script
 
-One call for a whole plan (stages, groups, drafts and their links) or for many similar nodes.
+One script for the canvas, its timelines and its Image Editor pictures.
 
 | You have | Use |
 |---|---|
-| Three or more changes you already know, and nobody has to answer between them | One `canvas_script` |
+| Three or more changes you already know: a whole plan, many similar nodes, what goes inside a timeline or a picture | One `studio_script` |
+| A wait: what a run makes, your look at it, an answer from the person | `await` it in the script |
 | One or two changes, or a change to something a person is working on | `canvas_edit` |
-| A step the person must OK first | Stop there, or a `studio_script` with a review |
-| Nodes and what goes inside a timeline or a picture; anything that waits | One `studio_script` (below) |
 | Frames, a search | Their own tools: a script can't |
 
 On a new canvas, one script makes the stages, the groups and what goes in them. Log what you'll need
 next (`log(node.name, node.id)` comes back as `log`), not another `node_find`.
 
-A script is a short JavaScript. It runs once over the latest canvas (no network, no files, up to
-10 s) and every change it makes lands as **one change**. It never calls a provider: name what should run
-with `run(...)` at the end, or pass `run: true` to run the Drafts it placed or touched and the
-nodes that have run whose recipe it changed. A node that has run changes its recipe only in a
-script that runs it, as in `canvas_edit`.
+A script is short JavaScript, plain statements with no function around them (no network, no files, up
+to 10 s of its own). It works on the latest canvas, and what it did lands at every `await` and at its
+end. Name what should run with `run(...)`: nothing else runs. A node that has run changes its recipe
+only in a script that names it in `run(...)`.
 
-The script, sent as `canvas_script({canvas: "s_k3f9qm2t", source: "…"})`:
+The script, sent as `studio_script({canvas: "s_k3f9qm2t", message: "Ten scenes", source: "…"})`:
 
 ```js
 const hero = canvas.node("n_h7c2x9ed");     // @hero, by id
+const scenes = [];
 for (let i = 1; i <= 10; i++) {
-  canvas.add("image", { group: "Visuals", name: "scene_" + i, recipe: {
+  scenes.push(canvas.add("image", { group: "Visuals", name: "scene_" + i, recipe: {
     tool: "generate_image", model: "gemini-3.1-flash-image", prompt: "Scene " + i,
-    settings: { aspect_ratio: "9:16", reference_images: [hero] } } });
+    settings: { aspect_ratio: "9:16", reference_images: [hero] } } }));
 }
-run(canvas.find({ name: "scene_" }));
+run(scenes);
 ```
 
 ```text
-→ {applied: ["added @scene_1 (Draft) in Visuals", …], run: {run: "rn_q7m2c9xe", state: "running", nodes: […]}}
+→ {state: "done", applied: ["added @scene_1 (Draft) in Visuals", …], runs: ["rn_q7m2c9xe"], run: {run: "rn_q7m2c9xe", state: "running", nodes: […]}}
 ```
 
-- A node in a script is named by its id (a name is refused, as in a tool argument); `canvas.find` takes names.
+- A node in a script is named by its id or its handle (a name is refused); `canvas.find` takes names.
   So is a tag inside words: `prompt: "Ink. {@n_8t3kq7w2}"`.
 - `canvas.add` takes the kinds the view prints (`"timeline"`, `"image-editor"` too). Only the
   model's settings go in `recipe.settings`; `captions`, `beats`, `lipsync` go beside it, as `prompt` does.
@@ -473,25 +472,22 @@ run(canvas.find({ name: "scene_" }));
   `canvas.addGroup("Visuals", { stage })`, `stage` required). `canvas.add(kind, { group })`
   needs a group that is there; with `{ stage }`, or neither, the node goes in that (or the first)
   stage's Unsorted.
-- Plain statements, no function around them. It has `canvas`, `run`, `log` and `params`; no
-  `fetch`, timers or `await`.
+- `await run(...)` waits until it is made, and needs a `budget`. `check: true` tries the script up to its
+  first `await` and gives the cost, changing nothing.
 - A refusal names the line and the call: `[INVALID] Line 3: canvas.add: There's already a node
-  called @scene_1: pick another name.` Nothing is changed.
-- Up to 200 changes per script (`LIMIT`): split bigger work by group.
+  called @scene_1: pick another name.` Nothing is changed, unless a part had landed before it
+  (`state: "failed"`, `landed`).
+- Up to 200 changes to the canvas between two `await`s (`LIMIT`): split bigger work by group.
 - Deletes and runs ask first as canvas_edit's do
   (`NEEDS_CONFIRM`: ask, then send it again with `confirm: true`).
 
-**A script a flavor or skill ships** (`skill_get` lists them in `scripts`, each with a header
-and its code): run it as is by name, `canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", params: {topic: "Tides"}})`.
-Its params are checked and its defaults filled; a `.timeline.js` runs with `doc_script`, a
-`.studio.js` with `studio_script`. Or write your own from it. **Lines count from the first line of
-code**, never the comment.
+**A script a flavor or skill ships** (`skill_get` lists them in `files`; reading one gives its header):
+run it as is by name, `studio_script({canvas, script: "talking-head-edit/scripts/setup.studio.js", params: {topic: "Tides"}})`.
+Its params are checked and its defaults filled. Or write your own from it. **Lines count from the first
+line of code**, never the comment.
 
-The SDK, links, reading content, params and every refusal: `references/scripts.md`.
-
-**`studio_script`**: one script for the canvas, its timelines and pictures. It can wait for what it
-runs, stop for you to look, and ask the person: a whole reel in one. Read
-`references/studio-scripts.md` before the first one.
+Read `references/studio-scripts.md` before the first script: waits, reviews, forms, the budget, what
+comes back. The canvas's calls, links, reading content, params: `references/scripts.md`.
 
 ## Working with others
 
@@ -551,7 +547,7 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
   Planning, Assets, Edit, Publish…); one group per kind of thing inside a step (by source, by asset
   type, by scene).** Add a stage (a short plain name) before you put anything in it; add a step in
   the middle only when the work needs it, never a new canvas.
-- Add a stage or a group with `canvas_script` (`canvas.addStage(...)`, `canvas.addGroup(...)`): it
+- Add a stage or a group with `studio_script` (`canvas.addStage(...)`, `canvas.addGroup(...)`): it
   needs no anchor. A `canvas_edit` anchored on the canvas's last lines is stale as soon as someone
   else adds a stage first (`references/edits.md`, Stages and groups).
 - A new canvas is empty: add a stage before the first node. A group goes inside a stage; a node
@@ -572,7 +568,7 @@ is a post. Your run of it never sends: it checks the draft, and a person sends i
   tool takes a group name it as `Unsorted in Research` (`group:Unsorted in Research` in a run), or
   give the stage's name; the bare name `Unsorted` is refused. To sort its nodes, move their lines
   into a group.
-- To move a stage, or a group that holds nodes, use `canvas_script`:
+- To move a stage, or a group that holds nodes, use `studio_script`:
   `canvas.stage("Assets").move({ to: 2 })`, `canvas.group("Visuals").move({ stage: "Assets", to: 1 })`.
   Moving blocks in `canvas_edit` is for small or empty ones (it needs every node line in full).
 - Publishing has no special place: a posting node is an ordinary node. Put it in whatever group

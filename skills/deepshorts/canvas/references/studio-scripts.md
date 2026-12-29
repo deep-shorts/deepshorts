@@ -1,9 +1,9 @@
 # studio_script, in full
 
-Part of the `canvas` skill. One script that works on the canvas, its timelines and its Image
-Editor pictures together: it adds nodes, gives them content or a file, starts runs and waits for
-them, opens a timeline it has just added, stops for you to look at what was made, and asks the
-person through a form. One script can make a whole reel.
+Part of the `canvas` skill. The one script tool, for the canvas, its timelines and its Image
+Editor pictures, alone or together: it adds and changes nodes, gives them content or a file, starts
+runs and waits for them, edits a timeline (one it has just added too), stops for you to look at what
+was made, and asks the person through a form. One script can make a whole reel.
 
 ```text
 studio_script({canvas, source | script, params?, message?, budget?, skipReviews?, rev?, confirm?, check?})
@@ -14,10 +14,10 @@ studio_script({canvas, resume: "sr_…", answer?, budget?, hold?, confirm?})    
 
 | You have | Use |
 |---|---|
-| Work that crosses documents: nodes and the timeline that plays them, content and a run together | `studio_script` |
-| Work with a wait in it: a voice to make before the edit, pictures to look at, a question for the person | `studio_script` |
-| Many nodes, nothing inside a timeline or a picture | `canvas_script` (`references/scripts.md`) or this |
-| Many clips of one timeline, or one picture | `doc_script` (`editor`, `image-editor`) |
+| Many changes at once: nodes, the clips of a timeline, the layers of a picture | `studio_script` |
+| Work that crosses them: nodes and the timeline that plays them, content and a run together | One `studio_script` |
+| Work with a wait in it: a voice to make before the edit, pictures to look at, a question for the person | One `studio_script` |
+| Facts to work out from many nodes or clips | A `studio_script` that only reads (`log`, `return`): it changes nothing |
 | One or two changes | `canvas_edit`, `node_write`, `doc_edit` |
 
 ## A reel in one call
@@ -80,9 +80,9 @@ The source is the body of an async function: plain statements, `await` and `retu
 
 | Name | What it is |
 |---|---|
-| `canvas` | The canvas, as in `canvas_script` (`references/scripts.md`), with content, files and lengths (below) |
-| `await editor.open(node)` | A timeline: what `video.open()` gives in a `doc_script` (`editor`, `references/scripts.md`). Its kit is `v.kit` |
-| `await picture.open(node)` | An Image Editor picture: the `image` of a `doc_script` (`image-editor`). Its kit is `image.kit` |
+| `canvas` | The canvas: find, add, change, link, move and delete nodes, groups and stages (`references/scripts.md`), with content, files and lengths (below) |
+| `await editor.open(node)` | A timeline: scenes, clips, words, captions, music (`editor`, `references/scripts.md`). Its kit is `v.kit` |
+| `await picture.open(node)` | An Image Editor picture: its layers and effects (`image-editor`). Its kit is `image.kit` |
 | `run(targets, {only?, fresh?})` | Starts work, with the changes above it. `only` names one part or output, as the `run` tool's (`"captions"`, `"video"`). `await run(…)` also waits until it is made |
 | `await ready(nodes)` | Waits for nodes that are being made already, whoever started them |
 | `await review(nodes, note, {name?})` | Stops for you to look (below) |
@@ -91,7 +91,7 @@ The source is the body of an async function: plain statements, `await` and `retu
 
 - **Name a node by its handle**, everywhere: `v.media.insert(shot, …)`; from an id,
   `image.picture("photo", canvas.node("n_h7c2x9ed"), …)`. `run`, `editor.open` and `picture.open` take an
-  id too. There is no `kit.node("name")` to look up first.
+  id too. By name: `canvas.find({ name: "scene_" })`, a list of the nodes whose name holds those letters.
 - **Content:** `canvas.add("text", { group, name, content })` (a text, JSON or Caption node; an object
   for JSON). `node.write(content)` makes the next version of one that is there.
 - **A file:** `canvas.add("image", { group, name, from: { library: "li_…" } })`, or `from: { upload: "up_…" }`,
@@ -262,15 +262,17 @@ A script waits 7 days for you or the person, then it stops.
 4. **A timeline or a picture the script didn't add is read first** (`doc_print`), as before a `doc_edit`.
 5. **`await run(…)` only when what follows needs what it makes.** Everything else can be placed at once,
    and the script is over sooner.
-6. **Try it first with `check: true`** when it costs or is long: it runs up to the first `await`, changes
-   nothing, and answers `done` with what it would do (`applied`), the `estimate` of its runs, and no
-   `script`: send it again without `check` to run it. It refuses what the script
-   would be refused for, but for a file it brings in, the person's OK and the credits left.
+6. **Try it first with `check: true`** when it costs or is long: it runs up to the first `await`
+   (`editor.open` and `picture.open` too), changes nothing, and answers `done` with what it would do
+   (`applied`), the `estimate` of its runs, and no `script`: send it again without `check` to run it. It
+   refuses what the script would be refused for, but for a file it brings in, the person's OK and the credits left.
 7. **`message`** names the change in the canvas's and each document's history ("Lay out the reel";
    a second change to the same one, "Lay out the reel, step 2").
 8. **`confirm: true`** holds for as long as nothing of the script has landed and it hasn't waited.
    After that, what needs the person's OK puts the script on hold.
-9. **At most three scripts at work on one canvas** (`LIMIT` names them): wait for one, or stop it.
+9. **At most three unfinished scripts on one canvas** (`LIMIT` names them): wait for one, or stop it. It
+   holds up only a script that can wait (`await run`, `ready`, `review`, `ask`). One without a wait
+   isn't counted.
 
 ## When it is refused
 
@@ -295,8 +297,8 @@ the nodes by their ids (`canvas_view`).
 | `[INVALID] … needs a budget …` | Send it again with `budget` |
 | `[RUN_FAILED] … @voice failed: …` | Fix what it names. What landed is there: a new script for the rest |
 | `[NOT_REPEATABLE] The script didn't repeat the same way.` | It decided something from what isn't the same each time. A new script for the rest |
-| `NODE_NOT_READY: 'voice' has no ready version yet …` | A sound is placed once it is made: `await run(voice)` first |
-| `@late isn't made yet, and a picture is put in by its size: wait for it first.` | The same, for an Image Editor picture |
+| `@voice has nothing made yet: run it first …` | A sound, or a picture in an Image Editor node, is used once it is made: `await run(voice)` first |
+| `@voice is still being made: wait for it first …` | `await ready(voice)` |
 | `[NEEDS_CONFIRM] …` | Ask the person, then send it again with `confirm: true`. Nothing landed |
 | `[INSUFFICIENT_CREDITS] …` | Tell the person |
 | `[LIMIT] …` | Split it |
@@ -311,7 +313,5 @@ that took too long. Write a new script for the rest.
 ## Scripts a flavor or skill ships
 
 `*.studio.js` in a flavor's or skill's `scripts/` runs by name, its params checked and its defaults
-filled as `canvas_script`'s (`references/scripts.md`):
-`studio_script({canvas, script: "tide-reel/scripts/reel.studio.js", params: {prompts: ["A low tide"]}})`.
-It may wait, review and ask as your own can. The `budget` and `skipReviews` are yours to send with the
-call; the script never sets them.
+filled: `studio_script({canvas, script: "tide-reel/scripts/reel.studio.js", params: {prompts: ["A low tide"]}})`.
+More: `references/scripts.md`, "Scripts a flavor or skill ships".

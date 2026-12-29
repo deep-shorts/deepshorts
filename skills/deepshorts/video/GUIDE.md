@@ -15,7 +15,7 @@ set, run them together, and do other work while they render.
   <video name="scene_1_clip" tool="generate_video" model="veo-3.1-fast" prompt="Slow push-in on the SUV under showroom spotlights, reflections sliding across the floor" start_image={@scene_1} aspect_ratio="9:16" duration_seconds={6} generate_audio={false} />
 ```
 
-That line is for `canvas_edit`. In a `canvas_script` the same clip is a recipe, its attributes under
+That line is for `canvas_edit`. In a `studio_script` the same clip is a recipe, its attributes under
 `settings` and nodes by id:
 
 ```js

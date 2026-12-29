@@ -1,47 +1,39 @@
-# canvas_script, in full
+# The canvas in a script
 
-Part of the `canvas` skill. A script is plain JavaScript statements (no function around them)
-that reads the canvas and places, links, changes or deletes nodes. It runs once over the latest
-canvas, in its own sandbox, and everything it changes lands as one change.
+Part of the `canvas` skill: what a `studio_script` reads and changes on the canvas: places, links,
+changes, moves, deletes and runs nodes. The tool itself, content, files, waits and what comes back:
+`references/studio-scripts.md`. A timeline: `editor`, `references/scripts.md`; a picture:
+`image-editor`.
 
-```text
-canvas_script({canvas, source | script, params?, rev?, message?, run?, fresh?, confirm?})
-→ {rev, applied: ["added @scene_1 (Draft) in Visuals", …, "run"], log?: [...], run?: {...}}
+```js
+// Ten pictures of one character, in one call.
+const hero = canvas.node("n_h7c2x9ed");                // @hero, by its id
+const scenes = [];
+for (let i = 1; i <= 10; i++) {
+  scenes.push(canvas.add("image", { group: "Visuals", name: "picture_" + i, recipe: {
+    tool: "generate_image", model: "gemini-3.1-flash-image", prompt: "Scene " + i,
+    settings: { aspect_ratio: "9:16", reference_images: [hero] } } }));
+}
+run(scenes);
 ```
 
-- `rev`: leave it out. The server remembers what it last showed you, and the script stands on
-  that: if someone changed the same thing since, the script is refused (`CHANGED`) and nothing
-  lands. The script itself always sees the latest canvas.
-- `message`: the change's message in History (default "Ran a script: " and its first change).
-- `run: true`: also run what the script placed or touched that never ran (Drafts, and nodes whose
-  first run failed or was cancelled) and the nodes that have run whose recipe it changed, past
-  what its own `run(...)` calls name. `fresh`, `confirm`: as `run`'s.
-
-## What a script has
-
-| Name | What it is |
-|---|---|
-| `canvas` | The canvas: read it and change it (below) |
-| `run(targets)` | What to run once the change lands; call it at the end |
-| `console.log(...)` | Printed lines come back in `log` (up to 50 lines, 2,000 characters each) |
-| `params` | What you passed as `params` (`{}` when nothing); a `{node}` param is the node's handle, as `canvas.node(id)` gives it |
-
-Not there: `fetch`, timers, `await`, files, the environment. A script that has to wait for what it
-runs, for your look or for the person's answer is a `studio_script` (`references/studio-scripts.md`). `Math.random()` is seeded and `Date`
-is fixed to the call's time.
+- It works on the latest canvas. If someone changed the same thing since you read it, the script is
+  refused (`CHANGED`).
+- `Math.random()` is seeded and `Date` is fixed to the call's time.
+- `log(...)` (or `console.log`) prints up to 50 lines, 2,000 characters each.
 
 ## The canvas
 
 | Call | Does |
 |---|---|
-| `canvas.node(ref)` | A node by its id (`"n_k3f9qm2t"`, with or without the `@`), from the view; refused when there's none, and refused for a name (`Use the node's id (n_…) from the view: @scene_2 is n_p4w8d2nh.`) |
+| `canvas.node(ref)` | A node by its id (`"n_k3f9qm2t"`, with or without the `@`), from the view; refused when there's none, and for a name (`Use the node's id (n_…) from the view: @scene_2 is n_p4w8d2nh.`) |
 | `canvas.find({group?, kind?, state?, name?, tool?})` | Nodes in canvas order; `name` matches a part (`"scene_"`). A search, so it takes names |
 | `canvas.stages()` | The stages (handles) in order |
 | `canvas.stage(ref)` | A stage by handle, id or name; refused when there's none |
 | `canvas.addStage(name, {at?})` | A new stage (a short plain name, 1 to 40 characters), last unless `at` (1 to the count + 1) |
 | `canvas.group(ref)` | A group by handle, id or name; refused when there's none |
 | `canvas.addGroup(name, {stage, at?, note?})` | A new group in a stage (`stage` is required: a group goes in a stage), last in it unless `at` |
-| `canvas.add(kind, {group?, stage?, name, recipe?, inputs?, note?, schema?, outputs?})` | Places a node (a Draft when it has a recipe); `group` is an existing group, by name, id or handle; without one, the node goes in the Unsorted of `stage` (by name, id or handle), else of the first stage. `kind` is the tag the view prints: `canvas.add("timeline", {name: "clip"})` as `<timeline name="clip" />`, `"image-editor"`, `"input"` (a code node with `variant: "timeline"` or `"image-editor"` is the same). `outputs` as in `node.update`: `{teaser: {size: "720p"}}` |
+| `canvas.add(kind, {group?, stage?, name, recipe?, inputs?, note?, schema?, outputs?})` | Places a node (a Draft when it has a recipe; `content` or `from` give it its first version: `references/studio-scripts.md`); `group` is an existing group, by name, id or handle; without one, the node goes in the Unsorted of `stage` (by name, id or handle), else of the first stage. `kind` is the tag the view prints: `canvas.add("timeline", {name: "clip"})` as `<timeline name="clip" />`, `"image-editor"`, `"input"` (a code node with `variant: "timeline"` or `"image-editor"` is the same). `outputs` as in `node.update`: `{teaser: {size: "720p"}}` |
 | `canvas.agent(skill, {name, task, group?, stage?, inputs?, grants?})` | An agent node (tool `agent`), in `group`; left out, in the group "Agents" when there is one, else in the Unsorted of `stage` (or the first stage) |
 
 Groups and stages are never made on the fly. A name that isn't there is refused (`There's no group
@@ -96,8 +88,8 @@ A group handle reads `id`, `name`, `stage` (its stage handle) and `place`, and h
 ## Changing a recipe
 
 A node never run (`state` `"draft"`, `v` 0) is a plan: `node.update` of its recipe saves with the
-script. A node that has run (`v` above 0) changes its recipe only in a script that runs it:
-`run("n_k3f9qm2t")` (or `"n_k3f9qm2t+"`) naming it, or `run: true`. The change travels with that run;
+script. A node that has run (`v` above 0) changes its recipe only with a `run(...)` that names it
+(the node, or `"n_k3f9qm2t+"`), before the script's next `await`. The change travels with that run;
 the canvas's recipe isn't rewritten, and the new version records the recipe that made it.
 
 ```js
@@ -106,11 +98,11 @@ s1.update({ settings: { resolution: "4K" } });
 run(s1);                                               // the 4K goes with this run
 ```
 
-Without a run naming it, the script is refused at the call that made the change:
+Without that run, the script is refused at the call that made the change:
 ``[INVALID] Line 2: node.update: @scene_1 has run: change its recipe with a run (`run: true`), or it stays as v2 made it.``
-A group target (`"group:Visuals"`) doesn't name its nodes for this. A node being made can't change
-its recipe (`@scene_1 is being made: wait for it or cancel it, then change its recipe.`). A setting
-the model doesn't take is refused at the call that set it.
+In a script, that run is `run(s1)`. A group target (`"group:Visuals"`) doesn't name its nodes for
+this. A node being made can't change its recipe (`@scene_1 is being made: wait for it or cancel it,
+then change its recipe.`). A setting the model doesn't take is refused at the call that set it.
 
 ## Links
 
@@ -144,14 +136,17 @@ run(canvas.find({ group: "Visuals", state: "draft" }));
 ## run(targets)
 
 `run(...)` takes a handle, `"n_…"`, `"n_…+"` (it and everything after it), `"group:Name"`, a
-group handle, or a list of these. Nothing runs inside the script: once the change lands, the
-targets run as `run` would (what they use and isn't Ready joins,
+group handle, or a list of these. Nothing runs that it doesn't name. Once the changes above it land,
+the targets run as `run` would (what they use and isn't Ready joins,
 consent rules ask first). Each node runs its recipe in force with the script's changes; a failed
-node's rerun sends the same request again. A target the script deletes is refused.
+node's rerun sends the same request again. `run(targets, { fresh: true })` makes a new take where the
+same one exists; `{ only: "captions" }` runs one part or output. A target the script deletes is
+refused. `await run(...)` waits until it is made: `references/studio-scripts.md`.
 
 ## Refusals
 
-A refusal changes nothing. It names the line and the call, in the canvas's own words:
+A refusal names the line and the call, in the canvas's own words. Before anything has landed, it
+changes nothing:
 
 ```text
 [INVALID] Line 3: canvas.add: scribe_v3 needs a file.
@@ -161,26 +156,22 @@ A refusal changes nothing. It names the line and the call, in the canvas's own w
 [INVALID] Line 2: The script stopped: Cannot read properties of undefined (reading 'forEach')
 [LIMIT] The script makes more than 200 changes: split it into parts.
 [LIMIT] The script ran over 10 s: split it into parts.
-[INVALID] The script couldn't run: it used over 256 MB of memory.
 ```
 
 - Every operation counts (adding, changing, linking, moving or deleting a node; adding, renaming
-  or moving a group): up to 200 a script. Split bigger work into parts, one group at a time.
+  or moving a group): up to 200 between two `await`s. Split bigger work into parts, one group at a time.
 - A name that's taken is refused. To change nodes an earlier script placed, find them
   (`canvas.find({name: "scene_"})`) and `update` them instead of adding them again.
 - `applied` is folded past 20 lines ("+31 more in Visuals"); `canvas_view` shows the result.
 
 ## Scripts a flavor or skill ships
 
-A flavor or skill can ship scripts in its `scripts/` folder; the kind is in the file name:
-`*.canvas.js` runs with `canvas_script`, `*.timeline.js` with `doc_script` on a timeline,
-`*.image.js` with `doc_script` on an Image Editor node, `*.studio.js` with `studio_script`
-(`references/studio-scripts.md`). `skill_get` gives each
-as `{path, kind, tool, use, params, header, code}`: `header` is a comment DeepShorts writes from
-the script's own (when to use it, how to run it as is, each param), `code` is the code alone.
+A flavor or skill can ship scripts in its `scripts/` folder, `scripts/{name}.studio.js`. `skill_get`
+gives each as `{path, kind, tool, use, params, header, code}`: `header` is a comment DeepShorts writes
+from the script's own (when to use it, how to run it as is, each param), `code` is the code alone.
 
 ```text
-canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", params: {topic: "Tides", research: false}})
+studio_script({canvas, script: "talking-head-edit/scripts/setup.studio.js", params: {topic: "Tides", research: false}})
 ```
 
 - `script` is `"{flavor or skill}/scripts/{file}"` (its slug or id), read from the version this
@@ -190,7 +181,9 @@ canvas_script({canvas, script: "talking-head-edit/scripts/setup.canvas.js", para
   defaults. Types: `boolean`, `number`, `string`, `text` (long text; @tags in it go as written),
   `string[]`, `number[]`, choices (`"en"|"hi"`), and `node` or `node:image` (give a node's id or
   name; the script gets the node). At most 16 KB.
-- `script` or `source`, never both. A `.timeline.js`, an `.image.js` or a `.studio.js` sent here is refused, naming its tool.
+- It may wait, review and ask. `budget` and `skipReviews` are yours to send with the call; the script
+  never sets them.
+- `script` or `source`, never both.
 - Run it as is, or write your own from it (`source`): it's a starting point. A script you write
   needs no comment; `params` with `source` go to it as given, but a source that opens with a
   params comment (copied with its header, say) gets that comment's defaults, and its required

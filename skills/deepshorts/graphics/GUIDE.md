@@ -194,7 +194,7 @@ a rendered version is used anywhere else (the board's preview, a Video edit, a r
 2. **Design before code**: read `graphics-code`, then settle the hierarchy, palette, font, the
    motion's rhythm, and which pieces a person will edit (each gets a `name`).
 3. **Add the node**, a code node with no content (a new graphic's document starts empty). When others
-   work on the canvas too, with `canvas_script`: `canvas.add("code", { group: "Graphics", name: "emi_card" })`
+   work on the canvas too, with `studio_script`: `canvas.add("code", { group: "Graphics", name: "emi_card" })`
    lands whatever they add meanwhile. On your own, `canvas_edit` does as well:
    `edits: [{old: '    <image name="hero" … />', new: '    <image name="hero" … />\n    <code name="emi_card" />'}]`.
    A Library graphic instead: `library_use({canvas, item: "li_…"})` places it already as v1.
