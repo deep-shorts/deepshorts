@@ -68,8 +68,8 @@ Reel: say so and ask before you post it as one. **An image post is between 4:5 (
 
 - **The account** is `account="ch_…"`, from `destinations.json` › `instagram` (`name` is the @handle).
   With one account it is picked for you. With several, use the one the person names; ask only when none is named. No
-  accounts: tell the person to connect one in Settings, then Publishing. "Needs reconnecting":
-  the person's owner or an admin reconnects it there.
+  accounts: tell the person to connect one in Settings, then Publishing. If the account says "Needs reconnecting", report that publishing is unavailable
+  for that account and stop. Do not reconnect it or switch accounts.
 - **The caption** is at most 2,200 characters, 30 hashtags and 20 @mentions. Write it in the
   creator's voice and the content's language, not as a press release. Put the hook first.
 - **The cover.** A Reel takes `cover={@cover}` (an image node) or `thumb_offset` (a frame, in

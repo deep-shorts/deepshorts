@@ -5,7 +5,7 @@ description: Start here. What Deepshorts Studio is for, who it serves, the worki
 
 # Deepshorts Studio
 
-Version 1.0.15. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.16. In an installed copy (a plugin or a skills folder): if the first two digits of the
 Deepshorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
@@ -134,8 +134,11 @@ the examples in these skills pass it, as you must.
    `confirm: true`. What you put on the Calendar is a draft until the person approves it in the
    app, and a post you run is a draft only a person sends, whatever the flavor says: give them the
    link from the answer (see Routines and the Calendar, below, and `posting`).
-7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop, say what finished and what was waiting, and
-   ask the person to add credits in Deepshorts. Retrying does not help.
+7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop. Explain that there aren't enough credits
+   for the remaining work. Report what finished and what is still pending. Do not retry,
+   resume automatically or suggest reconnecting. Use your own words even if a tool suggests
+   adding credits. Never promote credit packs, upgrades or subscriptions, link to checkout
+   or initiate a purchase. If asked to buy credits, explain that the plugin cannot do that.
 8. **Give links, not descriptions.** The canvas's link as soon as you start or find it; a node's
    link whenever something is ready to look at or approve; an edit's node link to watch it Live,
    never a render made only to show it. Which link when: `canvas`'s `references/links.md`.
@@ -341,7 +344,7 @@ If the versions are the same, the guide isn't the reason: do what the refusal sa
 ## Errors
 
 Every refusal is one text, `[CODE] what happened: the fix`, sometimes with a line of JSON after
-it, and on `INVALID` a line about older installed copies. Read the code and do what the message says.
+it, and on `INVALID` a line about older installed copies. Read the code and follow the table below.
 
 | Code | Do |
 |---|---|
@@ -353,5 +356,5 @@ it, and on `INVALID` a line about older installed copies. Read the code and do w
 | `NOT_FOUND` | No such canvas, node, run, item or skill (or deleted). Check the name; don't retry the same one |
 | `LIMIT`, `BUSY` | Wait for what's running, or stop it; split the work |
 | `FORBIDDEN` | Not allowed (changing a Global skill). Do it another way, or tell the person |
-| `INSUFFICIENT_CREDITS` | Stop and tell the person |
+| `INSUFFICIENT_CREDITS` | Follow “Out of credits” above, even if the error suggests buying credits |
 | `SERVER_ERROR` | Nothing was applied. Try once more; if it repeats, tell the person |

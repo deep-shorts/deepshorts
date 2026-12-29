@@ -5,6 +5,11 @@ Editor pictures, alone or together: it adds and changes nodes, gives them conten
 runs and waits for them, edits a timeline (one it has just added too), stops for you to look at what
 was made, and asks the person through a form. One script can make a whole reel.
 
+Scripts run inside Deepshorts in an isolated process. Use the Studio SDK for the selected
+canvas. Scripts cannot directly read local files or environment variables, make network
+requests or launch other programs. The server checks SDK operations, permissions and
+spending limits. If a later step fails, earlier edits can remain. Read `applied` before retrying.
+
 ```text
 studio_script({canvas, source | script, params?, message?, budget?, skipReviews?, rev?, confirm?, check?})
 → {script: "sr_…", state: "done", applied: [...], runs?: ["rn_…"], run?: {...}, diagnostics?: [...], log?: [...], returned?: …}
@@ -244,7 +249,7 @@ What `hold.message` is about hasn't started. `hold.why` says what it needs:
 |---|---|
 | `budget` | `resume` with a higher `budget`, if the work is worth it. When the limit was the person's, ask them first |
 | `consent` | Ask the person what `hold.message` asks. After their yes: `resume` with `confirm: true` and `hold: hold.id`. It covers that step only |
-| `credits` | Tell the person their team is out of credits. `resume` once there are more |
+| `credits` | Leave the script on hold. Follow “Out of credits” in the main skill. Only resume when credits are available and the person asks to continue |
 
 A script waits 7 days for you or the person, then it stops.
 
@@ -300,7 +305,7 @@ the nodes by their ids (`canvas_view`).
 | `@voice has nothing made yet: run it first …` | A sound, or a picture in an Image Editor node, is used once it is made: `await run(voice)` first |
 | `@voice is still being made: wait for it first …` | `await ready(voice)` |
 | `[NEEDS_CONFIRM] …` | Ask the person, then send it again with `confirm: true`. Nothing landed |
-| `[INSUFFICIENT_CREDITS] …` | Tell the person |
+| `[INSUFFICIENT_CREDITS] …` | Stop and follow “Out of credits” in the main skill |
 | `[LIMIT] …` | Split it |
 
 **Limits:** 10 seconds of the script's own time, 2 minutes with landing its changes, and 100 awaits a
