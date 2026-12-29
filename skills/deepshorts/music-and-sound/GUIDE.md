@@ -1,15 +1,15 @@
 ---
 name: music-and-sound
-description: Music beds and sound effects on a DeepShorts canvas - the generate_music recipe (music_v2_5, music_v2 or lyria-4, length_ms, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
+description: Music beds and sound effects on a Deepshorts canvas - the generate_music recipe (music_v2_5, music_v2 or lyria-4, length_ms, force_instrumental) and the generate_sound recipe (elevenlabs-sound-effects, length_ms 500 to 30000, prompt_influence, loop), writing their prompts, matching the length to the video, keeping music under a voice instrumental, Library music and sound effects first, mixing levels, and planning a video led by its music (music first, scenes in bars, the six rules for beats). Read before placing a music or sound recipe, choosing music for a reel, or planning a video cut to its music.
 ---
 
 # Music and sound
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 Read `canvas` first. Music and sound effects are audio nodes. Look in the Library first (see
-`library`): a team's or DeepShorts' track costs nothing and is already approved for use. **Read
-`music`** to choose one of DeepShorts' Global tracks (by use case, mood, tempo and length) and to
+`library`): a team's or Deepshorts' track costs nothing and is already approved for use. **Read
+`music`** to choose one of Deepshorts' Global tracks (by use case, mood, tempo and length) and to
 place, trim and mix it; `sound-effects` does the same for sound effects.
 
 ```text
@@ -67,7 +67,7 @@ It runs on ElevenLabs' Sound Effects v3.
 | `loop` | Optional, `true` or `false` (left out: off). On, the sound repeats without a seam: for an ambience or a bed under a scene, not for a one-off hit |
 
 - **Read `sound-effects` first**: when a sound effect helps and when it doesn't, how loud, and
-  DeepShorts' Global sound effects to pick from. Generate only what the
+  Deepshorts' Global sound effects to pick from. Generate only what the
   Library doesn't have.
 - One effect per moment it marks: a card's entrance, a number landing, a scene change. Few and
   consistent: two or three sounds reused across a reel read as a style; ten different ones read

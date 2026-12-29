@@ -1,13 +1,13 @@
 ---
 name: library
-description: Finding and placing the team's and DeepShorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (get one with library_get for its inputs, layers and behaviour; view it for its code) and their looks (a graphic's saved input values) - in three levels (library_search lists, library_get gives one whole, library_view studies code and every beat), with library_use (by id or a random pick), library_save (an item, or a look with `look`; every item's description and details) and library_upload (saving to the Library when the person asks), what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
+description: Finding and placing the team's and Deepshorts' Library items on a canvas - images, video, music, sound effects, voices, caption styles (caption style graphics with role caption), motion graphics (get one with library_get for its inputs, layers and behaviour; view it for its code) and their looks (a graphic's saved input values) - in three levels (library_search lists, library_get gives one whole, library_view studies code and every beat), with library_use (by id or a random pick), library_save (an item, or a look with `look`; every item's description and details) and library_upload (saving to the Library when the person asks), what a Library node is and how recipes link to it, voices and their providers, items still being prepared, and items removed from the Library. Read before using any library tool, or when the person names their own footage, voice, logo, music or caption style.
 ---
 
 # The Library
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
-The Library holds the team's own files (Private) and DeepShorts' (Global): `image`, `video`,
+The Library holds the team's own files (Private) and Deepshorts' (Global): `image`, `video`,
 `music`, `sound-effect`, `voice`, `caption-style` and `motion-graphic`. Placing an item makes a **Library node**
 on the canvas that uses the item's own file; nothing is copied or charged, and the node is Ready
 at once. Read `canvas` first. With several orgs, give any Library tool `canvas` (the canvas you
@@ -70,7 +70,7 @@ library_search({type: "motion-graphic", vibe: "premium", durationMaxMs: 4000})
 
 Search narrowly: a `type`, a word or two in `query`, and `limit: 5`. Every word must be there, so
 fewer words find more. When nothing is found, the answer's `note` says how many items have each
-word alone, or the sets DeepShorts' items of that type come in (a sound effect named
+word alone, or the sets Deepshorts' items of that type come in (a sound effect named
 `Transition · Whoosh` is in the Transition set): search again with fewer words or a set's name, or
 leave `query` out. A query of only common words ("the") is refused. A name or description is what
 you search by: looking for a job rather than a name ("a word that changes")? The `typography`
@@ -246,7 +246,7 @@ library_search({type: "motion-graphic", query: "focus"})
 - Name the node when you'll link to it (`name: "narrator"`); without a name it's `music_1`, `image_2`…
 - A pick is made once: the node keeps that item. Pick again for another.
 - `next` in the answer pages a long list (`cursor`).
-- Global items are DeepShorts'; Private ones are the team's. When the person says "our logo" or
+- Global items are Deepshorts'; Private ones are the team's. When the person says "our logo" or
   "my footage", search `scope: "private"`.
 
 ### A skill's Library chips
@@ -325,7 +325,7 @@ A placed Library node is linked like any node; the recipe uses the item's file:
 
 A voice item is a **voice setting**: the provider's **voice id**, the **model** it speaks with, and
 what's set on it (language, speed, instructions, the model's other settings). Global voices are
-DeepShorts' own (115: Google, Cartesia and Sarvam `bulbul:v4-flash`, each described in its
+Deepshorts' own (115: Google, Cartesia and Sarvam `bulbul:v4-flash`, each described in its
 provider's words); they are read-only, and a person can Copy one to their Library to change it.
 Identical voices may exist under different names.
 
@@ -367,7 +367,7 @@ from the next run.
 
 Save only when the person asks ("save this", "put it in our Library"). Never save on your own, and
 never to tidy up. A saved item is **Private** to the team, the person its author; saving costs
-nothing. DeepShorts' own (Global) items can't be saved over or changed.
+nothing. Deepshorts' own (Global) items can't be saved over or changed.
 
 **The usual path for a motion graphic or caption style:** make it on a canvas (`graphics`), give
 the person the canvas's link, and ask them to check that it plays right. Then they either use the

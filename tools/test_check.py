@@ -9,7 +9,7 @@ import check
 import stamp
 
 GUIDE = "---\nname: image\ndescription: Making images.\nmetadata:\n  version: \"1\"\n---\n\n# Images\n\nSee `references/models.md`.\n"
-ENTRY = "---\nname: deepshorts\ndescription: Start here.\n---\n\n# DeepShorts\n\nVersion 0.0.0.\n\n| `image` | x |\n"
+ENTRY = "---\nname: deepshorts\ndescription: Start here.\n---\n\n# Deepshorts\n\nVersion 0.0.0.\n\n| `image` | x |\n"
 
 
 class Checks(unittest.TestCase):

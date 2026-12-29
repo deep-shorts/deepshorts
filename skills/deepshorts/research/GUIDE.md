@@ -5,7 +5,7 @@ description: Web research for information videos, with sources - web_search (web
 
 # Research with sources
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 For information content, accuracy is the product. Research before the script, keep every
 claim's source with it, and show the person the sources at the script checkpoint. Say plainly
@@ -17,7 +17,7 @@ what you couldn't verify.
 |---|---|
 | Your own web search, a browser, a research tool or MCP | **Yours.** It costs the person no credits |
 | None, or yours failed or ran out | `web_search`, `web_scrape` (credits; with several orgs, `org` says whose) |
-| You are DeepShorts' in-app agent | `web_search`, `web_scrape` |
+| You are Deepshorts' in-app agent | `web_search`, `web_scrape` |
 
 Either way the findings go in the same research node with their sources (below), and a found
 image comes in by `node_write(fromUrl)` (a link that answers 403 or 404 is refused: try another

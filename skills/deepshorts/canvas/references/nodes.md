@@ -154,7 +154,7 @@ tag, as below. A chat file is already uploaded, so it needs no `upload_media`.
 `[@IMG.png](ds://file/up_k3f9qm2t?type=image)`. Place it with that link as it is:
 `node_write({name: "photo", fromUrl: "ds://file/up_k3f9qm2t?type=image"})` (any message on the
 canvas, for as long as the chat keeps it). A tag `ds://file/file_…` names a file that never
-reached DeepShorts: ask the person to attach it again.
+reached Deepshorts: ask the person to attach it again.
 
 ## JSON nodes that follow a schema
 

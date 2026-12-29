@@ -1,13 +1,13 @@
 ---
 name: skills
-description: Finding and applying the skills DeepShorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
+description: Finding and applying the skills Deepshorts and the person's team publish - Writing, Visual, Motion graphics, Sound, Editing, Format, Brand kits, Design systems, Agent and General skills, and flavors - with skill_search and skill_get (by id or slug, one file, already loaded and reload, drafts only when asked), Global versus Private, how tags in a skill's text read, and how to apply each type to the work. Read when the person names a style, look, brand or flavor, or your images or graphics keep coming out generic.
 ---
 
 # Finding and applying skills
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
-Besides these built-in skills, DeepShorts (**Global**) and the person's team (**Private**)
+Besides these built-in skills, Deepshorts (**Global**) and the person's team (**Private**)
 publish skills on the server. They are read only through the tools, never stored in this plugin.
 
 | Type | Holds | Applied to |
@@ -47,7 +47,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 - `skill_search` filters by `type`, `query` and `scope` (`private`, `global`, `all`). Every word
   of the query must be there, in any order and form, in the name, slug or description; when
   nothing is found, `note` says which word is missing. Without `type` it searches every type;
-  `agent` and `general` are two of them, and DeepShorts' own skills come back as `general` and
+  `agent` and `general` are two of them, and Deepshorts' own skills come back as `general` and
   `global`. With several orgs, pass `canvas` (the canvas you work in) or `org` (o_…);
   `skill_get` by id needs none. `skill_get` also takes a skill's or flavor's name as people see it.
 - If several match, show the person the names and descriptions and ask which. If none match,
@@ -55,7 +55,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 - `slug` is the skill's lowercase-hyphen handle, `name` is what people see. `skill_get` takes
   the id (`sk_…`, `fl_…`), the slug, or `skill://slug`. Talk to the person with the name.
 - Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in view.
-  ("already loaded" and `reload` are only for DeepShorts' own agent.)
+  ("already loaded" and `reload` are only for Deepshorts' own agent.)
 - `draft: true` reads the draft instead of the published skill: only when the person asks to try
   a draft. Inside a canvas started from a flavor's draft (Try draft, `canvas_create` with
   `draft: true`) that flavor reads as its draft by itself; a chat tag never picks a version.
@@ -64,7 +64,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})   → {file: 
 
 Tags are written out in full in the body (their settings are the file `setup.json`): a skill as `skill://example-brand` with its version, a Library
 item as `[@Kia EV9 at dusk](ds://li_m4q8z2rw?type=image)`, a tool with what's set
-(`ds://tool/image-generation?model=gpt-image-2&aspect_ratio=9:16`), one of DeepShorts' built-in
+(`ds://tool/image-generation?model=gpt-image-2&aspect_ratio=9:16`), one of Deepshorts' built-in
 skills as `[@Video editor](ds://skill/editor)`. Place a tagged Library item with
 `library_use({canvas, item: "li_m4q8z2rw"})`; read a tagged skill with `skill_get`. One of the
 skill's own graphic files is `ds://graphic/{name}` (`references/{name}.graphic.tsx`): copy it,
@@ -73,13 +73,13 @@ never place it.
 A tag may end in `#key`: the skill's file `setup.json` (`skill_get({skill, file: "setup.json"})`; `files` lists it when the skill has settings) has an entry for each key, saying what the
 tag sets: a tool's fields, or a Library graphic's variation (`name`, `inputs`, `elements`, and for a
 caption style `text`). Use the entry as the page says (`library` has "A skill's Library chips"). In a chat message a Library item's tag brings its Get (a `library_get` read just before the message: a graphic's inputs, layers and behaviour, without `elements`) and a chip carries its settings in the link: see `library`, "A Library chip in a message". An
-entry's `note` says what no longer fits; over MCP, read `setup.json` again after a skill changes (its `files` size moves); DeepShorts' own in-app agent gets a changed setup with the page again, even at the same version.
+entry's `note` says what no longer fits; over MCP, read `setup.json` again after a skill changes (its `files` size moves); Deepshorts' own in-app agent gets a changed setup with the page again, even at the same version.
 
-A **font** tag, `[@Inter · 600 · 88 px](ds://font/Inter#headline)`, names one family from DeepShorts' font list (spaces as `%20`: `ds://font/Playfair%20Display`). Its `setup.json` entry for the key has `target: "font/Inter"` and `fields`, all optional: `weight` (100 to 900, steps of 100), `size` (1 to 2000 px, in a frame 1080 wide), `line_height` (0.5 to 4, times the size) and `letter_spacing` (-100 to 100 px). Read them from `setup.json`; apply them as given. A font tag with `#key` takes the entry with that key; one without a key takes the entry keyed by its target (`font/Inter`), as a tool tag does. With no entry it is the family alone. Font tags live on skill and flavor pages, not in chat.
+A **font** tag, `[@Inter · 600 · 88 px](ds://font/Inter#headline)`, names one family from Deepshorts' font list (spaces as `%20`: `ds://font/Playfair%20Display`). Its `setup.json` entry for the key has `target: "font/Inter"` and `fields`, all optional: `weight` (100 to 900, steps of 100), `size` (1 to 2000 px, in a frame 1080 wide), `line_height` (0.5 to 4, times the size) and `letter_spacing` (-100 to 100 px). Read them from `setup.json`; apply them as given. A font tag with `#key` takes the entry with that key; one without a key takes the entry keyed by its target (`font/Inter`), as a tool tag does. With no entry it is the family alone. Font tags live on skill and flavor pages, not in chat.
 
 A tag points; it never loads anything. What a page tags comes in `skill_get`'s `tags`, in page
 order, by name only: a built-in as `{skill: "skill://editor", name, builtin: true}`, never its
-text. Read it from your installed DeepShorts skill when the work reaches it (`skill_get({skill: "skill://editor"})` only
+text. Read it from your installed Deepshorts skill when the work reaches it (`skill_get({skill: "skill://editor"})` only
 without an installed copy, or when the server's `skillsVersion` is newer).
 
 ## Applying each type

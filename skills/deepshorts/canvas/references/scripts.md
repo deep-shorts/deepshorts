@@ -167,7 +167,7 @@ changes nothing:
 ## Scripts a flavor or skill ships
 
 A flavor or skill can ship scripts in its `scripts/` folder, `scripts/{name}.studio.js`. `skill_get`
-gives each as `{path, kind, tool, use, params, header, code}`: `header` is a comment DeepShorts writes
+gives each as `{path, kind, tool, use, params, header, code}`: `header` is a comment Deepshorts writes
 from the script's own (when to use it, how to run it as is, each param), `code` is the code alone.
 
 ```text

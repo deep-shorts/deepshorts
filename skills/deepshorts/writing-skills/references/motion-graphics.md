@@ -29,7 +29,7 @@ Colours and fonts are choices with defaults, not fixed.
     and a contrast rule. Words on a kit colour must read; a kit accent too close to an existing
     role takes the kit's next colour; a kit accent the same hue as the look's ground goes elsewhere.
 - **Fonts by role and kind** (a pixel face, a handwriting face, a condensed technical face): the
-  default plus 1 to 3 alternatives from DeepShorts' font list, saying which cover Devanagari
+  default plus 1 to 3 alternatives from Deepshorts' font list, saying which cover Devanagari
   (Hindi). A brand kit's font replaces one only when it is the same kind.
 - **A look tied to its material** keeps its identity and varies only its tone. Say what stays
   fixed and why: a blueprint stays white on blue; graphite on paper; chalk on a dark board; one

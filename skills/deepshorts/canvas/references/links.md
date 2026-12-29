@@ -1,6 +1,6 @@
 # Links to give the person
 
-The person follows your work in DeepShorts while you work. A link takes them to the exact place:
+The person follows your work in Deepshorts while you work. A link takes them to the exact place:
 give one every time there is something to see, instead of pasting content or describing it.
 Only members of the canvas's team can open these links.
 

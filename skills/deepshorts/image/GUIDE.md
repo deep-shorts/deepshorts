@@ -1,11 +1,11 @@
 ---
 name: image
-description: Making images on a DeepShorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, seedream-5.5, seedream-5.0-flash, flux-3-klein and grok-imagine-image-2, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
+description: Making images on a Deepshorts canvas with the generate_image recipe - choosing among gemini-nano-banana-3 (the default), flux-3.1, gemini-3-pro-image, gemini-3.1-flash-image, gpt-image-2.6-flare, gpt-image-2.6-sunburst, gpt-image-2, gpt-image-2.5-sunburst, seedream-5.5, seedream-5.0-flash, flux-3-klein and grok-imagine-image-2, aspect ratios and resolutions, reference images from nodes, the Library or links, applying a Visual skill, getting variety across a set of scenes, and the upscale_image and extract_frame recipes; segment boxes over an image in references. Read before placing your first image recipe.
 ---
 
 # Images
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 An image is a node with a `generate_image` recipe, placed as a Draft with `canvas_edit` and run
 with `run` (read `canvas` first). It lands as an `image` node with a link, its size and a 540-wide

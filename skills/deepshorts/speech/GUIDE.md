@@ -1,11 +1,11 @@
 ---
 name: speech
-description: Making voice-overs and dialogue on a DeepShorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v4_turbo, sonic-3.6, bulbul:v4-flash and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
+description: Making voice-overs and dialogue on a Deepshorts canvas with the generate_speech recipe - voices as [{voice_id, text}], Library voices and their providers, choosing among eleven_v4, eleven_v4_turbo, sonic-3.6, bulbul:v4-flash and gemini-3.8-flash-tts, several speakers, language and instructions, checking a voice cheaply. Read before placing your first speech recipe; before writing a script that will be spoken, read speech-direction with skill_get.
 ---
 
 # Speech
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 A voice-over is a node with a `generate_speech` recipe (read `canvas` first). Speech is quick
 (a few seconds), so a run of speech alone usually comes back done in the same call.

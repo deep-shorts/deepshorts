@@ -1,12 +1,12 @@
 ---
 name: deepshorts
-description: Start here. What DeepShorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any DeepShorts tool from an MCP client such as Claude Code.
+description: Start here. What Deepshorts Studio is for, who it serves, the working rules on a canvas (read before you change, small checked edits, drafts cost nothing, spend credits well, consent with confirm, when to ask), how to find or start a canvas (canvas_list, canvas_create) and share its link, the models each recipe offers, putting work on the Calendar for later, again and again or once (calendar_list, calendar_get, calendar_save, calendar_run; drafts a person approves), and which skill to read before which tools. Read before calling any Deepshorts tool from an MCP client such as Claude Code.
 ---
 
-# DeepShorts Studio
+# Deepshorts Studio
 
 Version 1.0.15. In an installed copy (a plugin or a skills folder): if the first two digits of the
-DeepShorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
+Deepshorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
 | Installed in | To update |
@@ -16,7 +16,7 @@ below, and carry on. Another last digit is a small change: say nothing.
 | Codex | `codex plugin marketplace upgrade` |
 | Anything else | `npx skills update` |
 
-DeepShorts makes **information and learning video**: short reels for Instagram and YouTube
+Deepshorts makes **information and learning video**: short reels for Instagram and YouTube
 Shorts, explainers, product demos and feature walkthroughs, tutorials and training videos.
 Someone brings an idea and usually a **flavor** (a saved way of making one kind of video, with
 its look). The work is to research the topic, write the script, make the assets, and assemble an
@@ -135,7 +135,7 @@ the examples in these skills pass it, as you must.
    app, and a post you run is a draft only a person sends, whatever the flavor says: give them the
    link from the answer (see Routines and the Calendar, below, and `posting`).
 7. **Out of credits** (`INSUFFICIENT_CREDITS`): stop, say what finished and what was waiting, and
-   ask the person to add credits in DeepShorts. Retrying does not help.
+   ask the person to add credits in Deepshorts. Retrying does not help.
 8. **Give links, not descriptions.** The canvas's link as soon as you start or find it; a node's
    link whenever something is ready to look at or approve; an edit's node link to watch it Live,
    never a render made only to show it. Which link when: `canvas`'s `references/links.md`.
@@ -205,12 +205,12 @@ These built-in skills say what makes a result good. They are not in the plugin, 
 | `graphics-code` | Writing or changing a motion graphic's or caption style's code, every time |
 | `typography` | Picking a Library motion graphic for text on screen (a title, a word that changes, a list, a big word) or a caption style |
 | `speech-direction` | Writing or marking up a script that will be spoken; Hindi, Hinglish and other Indian languages |
-| `music` | Choosing and placing music from DeepShorts' Global tracks; a track's beats, before a video is cut to its music |
+| `music` | Choosing and placing music from Deepshorts' Global tracks; a track's beats, before a video is cut to its music |
 | `sound-effects` | Adding sound effects to an edit: when, how loud, which |
 
 ## Skills and flavors on the server
 
-The guides above come with this skill. The **Global** skills and flavors DeepShorts
+The guides above come with this skill. The **Global** skills and flavors Deepshorts
 publishes, and the org's **Private** ones, live on the server, never here. Find and
 read them there:
 
@@ -222,7 +222,7 @@ skill_get({skill: "flat-finance", file: "references/palette.png"})
 
 Types: `writing`, `visual`, `motion-graphics`, `sound`, `editing`, `format`, `brand-kits`, `design-systems`, `agent`, `general`, `flavor`. When the person names a style, look or flavor, search for it; never work from memory
 of a name. Over MCP every `skill_get` sends the whole text, so read a skill once and keep it in
-view ("already loaded" and `reload` belong to DeepShorts' own agent only). A published skill is
+view ("already loaded" and `reload` belong to Deepshorts' own agent only). A published skill is
 read as published; `draft: true` only when the person asks to test a draft.
 
 ## Routines and the Calendar
@@ -267,7 +267,7 @@ but only a person schedules, moves, skips or sends a post (on the Calendar or it
   each run is `missing`. A one-off has only its own inputs.
 - **Times are the org's, and fixed.** Every time is in the org's timezone (`2027-03-24T09:00` with
   no offset means that). A run never waits or slides: one whose time passes while its routine is
-  paused, or while DeepShorts is down, is skipped. Bring it back with a new `at`, or ask the person
+  paused, or while Deepshorts is down, is skipped. Bring it back with a new `at`, or ask the person
   to run it. Changing a routine's timing keeps a run that has its own values where the new timing
   still has its time; the others move to the new free times, in order, and the answer lists what
   moved and what it had no time for (`cleared`, with the values lost: fill them again if they
@@ -321,20 +321,20 @@ default pick. Settings use the names below exactly (`aspect_ratio`, `duration_se
 | `upscale_image` | Image | recraft-crisp-upscale, gemini-nano-banana-3-upscale, topaz-image-upscale |
 | `remove_background` | Video | robust_video_matting |
 | `extract_frame` | Image. There's no `render` tool: a timeline or a motion graphic renders its own outputs, `run` it (it renders `video`) | One engine: no `model` |
-| `cut` | A timeline (a recording up to 60 minutes cut by its words) | Free, made by DeepShorts: no `model` |
+| `cut` | A timeline (a recording up to 60 minutes cut by its words) | Free, made by Deepshorts: no `model` |
 | `agent` | Its report | Optional: claude-opus-5-6, claude-sonnet-5-6, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, gpt-6.2-sol, gpt-6.1-sol, gpt-6.3-astra, gemini-4-neon, gemini-4-hydrogen, kimi-k3.1-pro, kimi-k3, deepseek-v4.1-flash, muse-ember-1.1 (default claude-sonnet-5-5) |
 
 ## When something is refused
 
-DeepShorts changes often, and an installed copy of this skill can be older than the server. When a
-DeepShorts tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
+Deepshorts changes often, and an installed copy of this skill can be older than the server. When a
+Deepshorts tool refuses what a guide told you to send (a model that's gone, a setting it no longer takes, a
 tool with another name):
 
 1. Read that guide again from your installed copy (`<name>/GUIDE.md` beside this file) first.
 2. If the server's instructions name another version than the one at the top of this file, call
    `skill_get` with that guide's name: it answers the whole current text and `skillsVersion`.
    Follow that text for the rest of the session. Its `references/` files come with `file`.
-3. Tell the person once that an update of their DeepShorts skill is ready, with the update command above.
+3. Tell the person once that an update of their Deepshorts skill is ready, with the update command above.
 
 If the versions are the same, the guide isn't the reason: do what the refusal says.
 

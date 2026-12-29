@@ -1,11 +1,11 @@
 ---
 name: image-editor
-description: Layered pictures on a DeepShorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (studio_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_look with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
+description: Layered pictures on a Deepshorts canvas (an Image Editor node) - covers, posters, thumbnails, quote cards and carousel slides built from photos, shapes and real text that stay editable, in any script including Hindi. Placing the node, building the picture with a script (studio_script), small text edits (doc_edit), looking at the picture's Draft whole, by layer or close up (node_look with looks), saving and rendering it to a PNG or JPEG. Read before making or changing one.
 ---
 
 # Image Editor
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 An **Image Editor node** is a picture made of layers: photos, words, shapes and colour, each one editable by a person in the editor and by you. Use it when words must be exact, when a person will want to change them, or when the same layout comes again with new words. Use `generate_image` (see `image`) for the photos and cut-outs that go into it: without words in them. Read `canvas` first.
 

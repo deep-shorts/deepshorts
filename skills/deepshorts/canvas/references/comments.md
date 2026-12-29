@@ -47,7 +47,7 @@ comment_resolve({canvas, thread, reply?})         → {id, status: "resolved"}
   resolved thread when the fix isn't right: it is back on the open list with a `reopened` line,
   and often a new message saying why. Read it again and answer it the same way.
 - A person's reply on a resolved thread reopens it. Yours doesn't change the status.
-- `by` is who wrote it and what they used: "Sumeet", "Sumeet · DeepShorts agent", "Sumeet ·
+- `by` is who wrote it and what they used: "Sumeet", "Sumeet · Deepshorts agent", "Sumeet ·
   Claude Code". Your own replies and resolves are marked with you in the same way.
 - A comment follows its node to the newest version; it is never left on an old one. A node that
   was deleted keeps its threads (`deleted: true`, no line): read and answer them, and say in the

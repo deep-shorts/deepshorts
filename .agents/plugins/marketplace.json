@@ -1,7 +1,7 @@
 {
   "name": "deepshorts-skills",
   "interface": {
-    "displayName": "DeepShorts"
+    "displayName": "Deepshorts"
   },
   "plugins": [
     {

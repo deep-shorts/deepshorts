@@ -1,11 +1,11 @@
 ---
 name: writing-skills
-description: Saving work from a DeepShorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type (for every type tags not prose, no sources file, no prices, samples and a cover; references/visual.md; references/motion-graphics.md for a theme and helpers), a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
+description: Saving work from a Deepshorts canvas as a reusable Private skill or flavor draft with skill_save, only when the person asks - choosing the type (writing, visual, motion-graphics, sound, editing, format, brand-kits, design-systems, agent, general, flavor), what to study on the canvas (kept versions, the person's own edits, rejected takes), turning one video into a method, what to write for each type (for every type tags not prose, no sources file, no prices, samples and a cover; references/visual.md; references/motion-graphics.md for a theme and helpers), a flavor's form (references/forms.md) and flow in words or a diagram, the files and scripts it ships (files; scripts/, kind in the name, the @use and @param comment), updating a draft with baseVersion, and handing the person the link to review and publish. Read before any skill_save.
 ---
 
 # Saving work as a skill
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 A person iterates on a canvas until something comes out right; a skill keeps what worked so the
 whole team can use it again on another video. Your job is the part a form can't do: read what
@@ -13,7 +13,7 @@ happened, work out what made it good, and write it down as a method. A copy of o
 a skill.
 
 `skill_save` saves a **Private draft** only. It never publishes: the person reviews the draft in
-DeepShorts and publishes it there. Read `skills` first: what you write is what a later agent
+Deepshorts and publishes it there. Read `skills` first: what you write is what a later agent
 follows.
 
 ## When to save
@@ -161,14 +161,14 @@ Too vague and the skill is never picked; too broad and it's picked when it shoul
 
 A tag points at something by its address, `[@label](ds://…)`: a tool (`ds://tool/image-generation`),
 a published skill or flavor (`ds://sk_…`, `ds://fl_…`, as `skill_search` gives the id), a Library
-item (`ds://li_…`), a flavor's form input (`ds://input/topic`), or one of DeepShorts' built-in
+item (`ds://li_…`), a flavor's form input (`ds://input/topic`), or one of Deepshorts' built-in
 skills: `[@Video editor](ds://skill/editor)`, `[@Motion graphics](ds://skill/graphics)`,
 `[@Captions and transcripts](ds://skill/captions)` (the ones the @ menu offers; another built-in
 by its name is fine too, though `canvas` and `deepshorts` are always there and need no tag). Tag a
 built-in where a step relies on it (the edit, a graphic); a name that is no built-in is a problem
 to fix before publishing. A step that writes a JSON node of a known shape tags its **named schema**
 (`[@Segments](ds://schema/segments)`, `skill_get schema://segments` reads it): the agent makes the
-node with that `schema`, and DeepShorts checks it. A flavor that plans its video scene by scene
+node with that `schema`, and Deepshorts checks it. A flavor that plans its video scene by scene
 tags `[@Storyboard](ds://schema/storyboard)` at that step and says in its own words what each
 scene's `extra` holds for it (a layout, a zoom); the storyboard's own fields need no explaining.
 Another shape is plain JSON, described on the page. A tag only
@@ -179,7 +179,7 @@ A `brand-kits` or `design-systems` skill names its type as **font tags**, one pe
 (`headline`, `body`, `caption`), each with the weight and size it uses:
 `[@Inter · 600 · 88 px](ds://font/Inter#headline)`,
 its settings (`weight`, `size`, `line_height`, `letter_spacing`) in `setup.json` under the key.
-Only a family from DeepShorts' font list can be saved; skills and flavors only, not chat.
+Only a family from Deepshorts' font list can be saved; skills and flavors only, not chat.
 
 Reference files and scripts go with the save (Files it ships, below); samples, a flavor's model and
 its Allow edit marks are the person's, in the editor.
@@ -345,4 +345,4 @@ skill_save({skill: "bold-stat-cards", baseVersion: 2, markdown: "---\nname: bold
 
 Tell the person in a line or two what you saved (the type, the name, what it keeps, what you left
 out on purpose), give them the `url`, and say it's a draft: they review it and
-publish it in DeepShorts; it reaches the team only then.
+publish it in Deepshorts; it reaches the team only then.

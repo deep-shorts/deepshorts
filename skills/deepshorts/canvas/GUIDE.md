@@ -1,11 +1,11 @@
 ---
 name: canvas
-description: How a DeepShorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with studio_script (one short JavaScript for the canvas, its timelines and its pictures, that can wait for runs, stop for your look and ask the person; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
+description: How a Deepshorts canvas works and how to change it - the text view (canvas_view, shortening, full), exact-text edits with canvas_edit (add, change, rename, move, delete, stages and groups, refusals), bulk changes with studio_script (one short JavaScript for the canvas, its timelines and its pictures, that can wait for runs, stop for your look and ask the person; your own, or one a flavor or skill ships, run by name with params), recipes as Drafts and runs (run targets, what joins, reuse and fresh, etaSeconds and checkAfterSeconds, run_wait, failures and Not run, run_cancel), reading and writing node content (node_read, node_write, upload_media), a sound's beats (beats on its line, run with only "beats", links, removing them), node_find, node_look, versions, collaboration with others, the comments people leave (comment_list, comment_read, comment_reply, comment_resolve, only when the person asks), and node links for people. Read first, before any canvas or run tool.
 ---
 
 # The canvas
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 A canvas holds ordered **stages** (the steps of the work) holding **groups** (the kinds of
 thing inside a step) holding **nodes**. A node has a

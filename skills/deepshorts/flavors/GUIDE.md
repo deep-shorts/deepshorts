@@ -1,11 +1,11 @@
 ---
 name: flavors
-description: Running a DeepShorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
+description: Running a Deepshorts flavor (a saved way of making one kind of video, with its look) on a canvas - first the rules every run shares (the form and the person's message first, their instructions over the page's defaults, this run's steps decided and said in one line, what the flavor fixed), then the Input node with the person's answers, "AI decides", its tool tags and setup, the scripts it ships run by name with params, its checkpoints and reference script, Message to agent on approvals and posting; apart, over MCP (skill_get, canvas_create with values or draft true, files into @inputs, Needs your input and waiting) and remixes. Loaded by itself whenever a flavor runs for the in-app agent (Run now, Try draft, a routine or a one-off item, a flavor tagged in a message); over MCP, read it before the flavor.
 ---
 
 # Running a flavor
 
-In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the DeepShorts skill.
+In an installed copy: if a tool refuses something this guide says, see *When something is refused* in the Deepshorts skill.
 
 A **flavor** is how one kind of video gets made, saved so it can run again and again: "EV price
 breakdown", "Numbered tips reel", "Talking head edit". It holds:
@@ -19,7 +19,7 @@ breakdown", "Numbered tips reel", "Talking head edit". It holds:
 | **Scripts** | Files it ships (`scripts/`), run by name with params; and its **reference script**, the canvas plan written from the page's flow |
 | **Message to agent** | How this person wants approvals and posting handled |
 
-This skill comes loaded whenever a flavor runs in DeepShorts (a canvas started from one, or a
+This skill comes loaded whenever a flavor runs in Deepshorts (a canvas started from one, or a
 flavor tagged in a message). Over MCP, read it before the flavor (see **Over MCP** at the end).
 The rules in the next section hold for every flavor; a flavor's page holds only what's its own.
 
@@ -109,13 +109,13 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
 - Tags in the body are written out in full: a tool with what's set
   (`[@Scene illustration](ds://tool/image-generation?model=gpt-image-2&aspect_ratio=9:16)`), a skill with
   its version (`skill://example-brand`, version 4), a Library item (`ds://li_m4q8z2rw?type=image`),
-  a form input (`ds://input/car_and_price`), one of DeepShorts' built-in skills
+  a form input (`ds://input/car_and_price`), one of Deepshorts' built-in skills
   (`[@Video editor](ds://skill/editor)`, `skill://editor`). Read every tagged skill with
   `skill_get` before the step that needs it.
 - **A tag points; it doesn't load anything.** What a flavor tags comes in `tags`, in page
   order, as names only: a built-in `{skill: "skill://editor", name, builtin: true}`, a team or
   Global skill `{skill, name}`, a named schema `{schema, name}`. Read a built-in from your
-  installed DeepShorts skill when you reach that step, not before (`skill_get` only without a
+  installed Deepshorts skill when you reach that step, not before (`skill_get` only without a
   copy, or when `skillsVersion` is newer; a built-in only the server has is read with
   `skill_get`). A named schema it tags (`[@Segments](ds://schema/segments)`): write that node as a
   JSON node with that `schema`; its schema comes with the node (canvas skill, "JSON nodes that
@@ -126,7 +126,7 @@ The rules in the next section hold for every flavor; a flavor's page holds only 
 ## The Input node
 
 When the person presses **Run now** or **Try draft** (or a routine or a one-off item runs),
-DeepShorts makes the canvas and an Input node `@inputs` holding the answers (first in
+Deepshorts makes the canvas and an Input node `@inputs` holding the answers (first in
 the Input stage, with no group of its own: the stage's Unsorted; canvases made before 2026-11-12 have it in a group called
 Inputs), then our in-app agent starts with the flavor loaded. Over MCP, start it yourself with
 `canvas_create({flavor, values})` (see **Over MCP** and `deepshorts`): the same Input node, filled with
@@ -160,7 +160,7 @@ of it straight into recipes: `video={@inputs.video}`, and in words: `prompt="A c
 **The run's first message** is the person's Message to agent (if any), then the flavor's tag and
 the `@inputs` tag; the flavor comes loaded with it (page, setup, the list of scripts, never the
 code) at the version the Input node records.
-Their message may tag the form's own files and inputs, and DeepShorts points those tags at this
+Their message may tag the form's own files and inputs, and Deepshorts points those tags at this
 run before you read it:
 
 - a file of the form, by the person's name for it: `[@Product demo](ds://node/n_…?type=video)`,
@@ -183,12 +183,12 @@ Unsorted) so the canvas holds them; add a stage first when the canvas has none.
 
 ## Scripts it ships
 
-(DeepShorts' own in-app agent starts a flavor with its scripts' headers and its setup already
+(Deepshorts' own in-app agent starts a flavor with its scripts' headers and its setup already
 in its first read; over MCP they are files you read as below.)
 
 A flavor may ship scripts in `scripts/`, `{name}.studio.js`, run with `studio_script` (the canvas and
 its timelines and pictures in one: `canvas`, `references/studio-scripts.md`). `skill_get` lists each in
-`files`; read one with `skill_get({skill, file: "scripts/setup.studio.js"})` for the header DeepShorts
+`files`; read one with `skill_get({skill, file: "scripts/setup.studio.js"})` for the header Deepshorts
 writes (when to use it, each param, how to run it as is), and add `code: true` for its code. Read the
 header when a step might use it; read the code only to adapt it. When its `@use` fits the step:
 
@@ -219,7 +219,7 @@ studio_script({canvas, script: "ev-price-breakdown/scripts/setup.studio.js", par
   `draft: true` outside a draft canvas each header says a run there reads the published one.
 - A remix's **base** has no version of its own on the canvas: a canvas at an older remix
   version runs the remix's own scripts at that version, but its base's at the base's latest
-  published version (DeepShorts doesn't record which base version a remix was published
+  published version (Deepshorts doesn't record which base version a remix was published
   against). If a base script refuses params the page asks for, read the base with `skill_get`
   and follow what it takes now.
 - Scripts sit straight in `scripts/` with lowercase names: `scripts/setup.studio.js` is `setup`.
