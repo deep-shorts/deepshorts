@@ -65,7 +65,7 @@ The text view you edit with `canvas_edit` names nodes and links by name.
 
 ## Nodes and groups
 
-A node handle reads `id`, `name`, `kind`, `group` (its name), `state`, `v` (from its versions and
+A node handle reads `id`, `name`, `kind`, `group` (its name; "Unsorted in Photos" for a node in a stage's Unsorted, which `canvas.add` takes), `state`, `v` (from its versions and
 jobs), `recipe` (the recipe in force, with the script's own changes), `note`, `uses` and `usedBy`
 (names), and `content`, and has these calls:
 

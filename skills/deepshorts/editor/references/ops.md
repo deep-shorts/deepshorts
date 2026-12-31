@@ -9,7 +9,7 @@ Generated from the timeline engine's operations file by `make skill-reference` i
 - `patch`: object
   - [`width`]: number
   - [`height`]: number
-  - [`fps`]: 24 | 30 | 60
+  - [`fps`]: 30 | 60
   - [`background`]: string
 
 ## `caption.addTrack`: Add captions
@@ -240,6 +240,8 @@ Generated from the timeline engine's operations file by `make skill-reference` i
 
 ## `code.linkWords`: Link graphic to words
 
+A list row's link, or a text layer's without `own`, makes the whole clip follow those words: it leaves its scene for a track of its own and lasts as long as they do. To time one part and keep the clip where it is, link a text layer with `own: true` (it keeps its own words), or a part that draws no words. A clip that already follows its words goes on following them, and `beforeMs` or `afterMs` with `own: true` makes one follow too.
+
 - `clipId`: string
 - `target`: object
   - `part`: string
@@ -304,8 +306,11 @@ Generated from the timeline engine's operations file by `make skill-reference` i
 
 ## `code.setValues`: Change graphic inputs
 
+Only the inputs in `values` change: one left out keeps its value. `reset` names inputs to put back to the graphic's default.
+
 - `clipId`: string
-- `values`: Record<string, unknown>
+- [`values`]: Record<string, unknown>
+- [`reset`]: string[]
 
 ## `cut.pause`: Set a pause
 

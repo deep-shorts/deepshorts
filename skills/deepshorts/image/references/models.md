@@ -12,7 +12,7 @@ typical seconds per image.
 | `gpt-image-2.6-sunburst` | ~40 s | As Flare |
 | `gpt-image-2` | ~45 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high (default medium); `background`: auto, opaque (no transparent: OpenAI refuses it for this model); `reference_images` |
 | `seedream-5.5` | ~20 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1; `resolution`: 1K, 2K (default); `reference_images`: up to 10; `background`: auto, opaque, transparent |
-| `seedream-5.0-flash` | ~10 s | `prompt` (required); `aspect_ratio`: as Seedream 5.5; `resolution`: 1K, 2K (default); `reference_images`: up to 14; `background`: auto, opaque, transparent |
+| `seedream-5.0-flash` | ~10 s | `prompt` (required); `aspect_ratio`: as Seedream 5.5; `resolution`: 1K, 2K (default); `reference_images`: up to 14; `background`: auto, opaque (no transparent: it makes one only from a photo that is already transparent) |
 | `grok-imagine-image-2` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9, 1:2, 2:1; `resolution`: 1K (default), 2K; `quality`: low, medium (default); `reference_images`: up to 5 |
 | `gpt-image-2.5-sunburst` | ~20 s | `prompt` (required); `aspect_ratio`: as 2.6 Sunburst; `resolution`: 1K, 2K, 4K (default 1K); `quality`: low, medium, high, xhigh, max (default medium); `reference_images` |
 | `flux-3.1` | ~15 s | `prompt` (required); `aspect_ratio`: 1:1, 2:3, 3:2, 3:4, 4:3, 4:5, 5:4, 9:16, 16:9, 21:9, 9:21, 1:2, 2:1, 5:7, 7:5; `resolution`: 1K, 1.5K, 2K, 2.5K, 3.5K, 4K (default 1.5K, about 2 megapixels: 1080×1920 at 9:16); `mode`: quality, fast (default quality; fast costs about half); `reference_images`: up to 10 |
@@ -27,8 +27,7 @@ Notes:
 - GPT Image at `4K` in `1:1`, `2:3`, `3:4` or `4:5` (and their turns) comes out a little under 4K,
   the largest OpenAI makes at that shape (2880×2880 at `1:1`).
 - `background="transparent"` (`gemini-nano-banana-3`, GPT Image 2.6 Flare and Sunburst,
-  `seedream-5.5`, `seedream-5.0-flash`) gives a cut-out PNG: a sticker, a
-  product or a logo to lay over video.
+  `seedream-5.5`) gives a cut-out PNG: a sticker, a product or a logo to lay over video.
 - GPT Image 2.5 and 2.6 at `xhigh` or `max` are the most detailed and the slowest: `max` costs
   about four times `high`. Keep it for a hero image or a dense layout.
 - FLUX sizes go in steps between 1K and 4K: `1.5K` is about 2 megapixels, enough for a reel.

@@ -1,6 +1,6 @@
 # The timeline text: what the engine accepts
 
-Generated from the timeline engine (timeline@1.0.3) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
+Generated from the timeline engine (timeline@1.0.4) by `make skill-reference` in the server: a test fails when this file is stale. Don't edit it by hand.
 
 ## Tags and their attributes
 

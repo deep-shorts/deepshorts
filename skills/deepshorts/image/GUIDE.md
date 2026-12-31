@@ -32,7 +32,7 @@ canvas.add("image", { group: "Visuals", name: "scene_1", recipe: {
 | `reference_images` | Image nodes and Library images, nodes first: `{[@hero, "ds://library/li_m4q8z2rw"]}` (a Library item by its id, no node placed). Both count: Gemini up to 14, FLUX 3.1 and FLUX.3 Klein up to 10; the others: `references/models.md`. Any other file: `upload_media`, then link its node; a web link is refused |
 | `quality` | GPT Image models: `low`, `medium` (default), `high`; 2.5 and 2.6 also `xhigh` and `max`. `grok-imagine-image-2`: `low` or `medium` |
 | `mode` | `flux-3.1`: `quality` (default) or `fast` (quicker, about half the price) |
-| `background` | `gemini-nano-banana-3`, GPT Image 2.6, `seedream-5.5` and `seedream-5.0-flash`: `auto`, `opaque` or `transparent` (a cut-out PNG). `gpt-image-2`: `auto` or `opaque` only |
+| `background` | `gemini-nano-banana-3`, GPT Image 2.6 and `seedream-5.5`: `auto`, `opaque` or `transparent` (a cut-out PNG). `gpt-image-2` and `seedream-5.0-flash`: `auto` or `opaque` only |
 
 A setting the model doesn't take is refused before the Draft exists, naming the allowed values.
 Every model's list: `references/models.md`.
@@ -50,7 +50,8 @@ Every model's list: `references/models.md`.
 | Text in the image | `gpt-image-2` |
 | The cheapest good image; editing one image while keeping it recognisable | `seedream-5.5` |
 | The most detail OpenAI gives: dense layouts, a hero image (`quality="xhigh"` or `"max"`) | `gpt-image-2.5-sunburst` |
-| A quick, cheap image with a transparent background | `seedream-5.0-flash` |
+| A cheap image with a transparent background | `seedream-5.5` |
+| A quick, cheap image, or one from many references (up to 14) | `seedream-5.0-flash` |
 | A second look from another maker: photoreal people and scenes | `grok-imagine-image-2` |
 | The newest FLUX: fine detail and typography up to `4K`, up to 10 references, a `fast` mode | `flux-3.1` |
 | The cheapest image of all: drafts and many variations | `flux-3-klein` |

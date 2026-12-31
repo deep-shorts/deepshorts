@@ -234,7 +234,8 @@ run({canvas: "s_k3f9qm2t", target: ["n_k3f9qm2t"],
 
   A change for a node the run doesn't name is refused: `@scene_2 (n_p4w8d2nh) isn't in this run:
   name it in the run to change its recipe.` In `changes`, `tool`, `model` and `prompt` replace and a setting
-  set to `null` is removed.
+  set to `null` is removed. In a prompt, a voice's text, an agent's task or a lip sync's script,
+  `{@n_8t3kq7w2}` is that node's text, named by its id; one that names no node is refused.
 - **A timeline or a motion graphic renders itself**: `run({canvas, target: ["n_eeeeeeee"]})`
   renders `video` (`only: "teaser"` another of its outputs; `version: 3` an older version's). The
   render makes the version: its Draft is saved first ("Saved for a render") and the render lands in it; a timeline's render saves the graphics its clips follow first, and a graphic with errors refuses it;

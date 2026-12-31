@@ -126,7 +126,7 @@ type: motion-graphics
 
 | Field | Rule |
 |---|---|
-| `name` | The skill's **slug**, its handle for agents: lowercase words joined by hyphens, up to 64 characters, unique; locked after the first publish. Leave it out and the server makes it from the title |
+| `name` | The skill's **slug**, its handle for agents: lowercase words joined by hyphens, up to 64 characters, unique; set when the skill is made and kept after, so choose it well (a save with another one says which slug stays). Leave it out and the server makes it from the title |
 | `title` | The skill's **name**, what people see: any words, up to 120 characters. Name the method, not the video |
 | `description` | What it is and when to use it, for someone who never saw this canvas (up to 1,024 characters): search and people choose by it |
 | `type` | One of the seven; it can't move to or from `flavor` later |
@@ -174,6 +174,10 @@ scene's `extra` holds for it (a layout, a zoom); the storyboard's own fields nee
 Another shape is plain JSON, described on the page. A tag only
 points: the agent that runs the page reads a tagged skill with `skill_get` when it reaches that
 step, so never paste a skill's text into the page.
+
+Tag a team or Global skill by its id, `[@Name](ds://sk_…)`: `ds://skill/…` is only for built-in
+skills, and a `skill://…` link tags nothing. Two drafts can't tag each other until one is
+published: publish one without its tag first.
 
 A `brand-kits` or `design-systems` skill names its type as **font tags**, one per role
 (`headline`, `body`, `caption`), each with the weight and size it uses:
@@ -317,6 +321,10 @@ skill_save({markdown: "---\nname: numbered-tips-reel\n…type: flavor\n---\n…"
 → {id: "fl_t4w8k2ne", slug: "numbered-tips-reel", draftVersion: 1, url: "https://deepshorts.ai/flavors/edit/?id=fl_t4w8k2ne",
    problems: ["[@Topic] isn't in this flavor's form. Add it or remove the tag."]}
 ```
+
+`notes` in the answer says what the save did that you may not expect. `removedSetup` holds the
+settings that went with a tag you left out: if that was a mistake, put the tag back and send them
+as `setup`.
 
 To change an existing Private skill's draft, read the draft first and pass its version:
 
