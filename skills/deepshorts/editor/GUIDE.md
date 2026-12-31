@@ -306,7 +306,7 @@ Judge an edit by its text, in this order, and stop as soon as it answers the que
    matte, if it's a cut-out). `EMPTY_FRAME` means nothing plays there, only the background:
    fill the gap or close it (on a black canvas it's `BLACK_FRAME`); while you're still placing
    each scene's picture it's expected, and an overlay meant for a transparent render can ignore it.
-   `FOLLOWS_WORDS`: a link moved a clip onto its words; `own: true` keeps it in place.
+   `FOLLOWS_WORDS`: a link moved the clip; `own: true` keeps it.
 
    **`SAFE_ZONE`** (a warning, vertical videos only): text or captions sit where Reels, Shorts and
    similar apps draw their buttons and caption lines. It's optional. When the brief, the flavor or
@@ -554,8 +554,8 @@ What each one does to the clip and the captions:
 
 | On the graphic clip | The clip | The captions |
 |---|---|---|
-| A text layer linked without `own`, or a list row linked | Follows its words (lead-in before, 0.4 s after); moves when they move; hand moves refused | Those words leave the captions while it plays |
-| A cue, or a text layer linked with `own: true` | Stays where you placed it; dragging the word re-times the moment only | Keep the words |
+| A text layer linked without `own`, or a list row | Follows its words (lead-in before, 0.4 s after); moves when they move; hand moves refused | Those words leave the captions while it plays |
+| A cue, or a text layer with `own: true` | Stays where you placed it; dragging the word re-times the moment only | Keep the words |
 | A pinned segment | Spans its segment, on a track outside the scenes, and follows it like a linked clip | Keep the words |
 | A segment it only overlaps (no pin) | Stays where you placed it | Keep the words |
 
