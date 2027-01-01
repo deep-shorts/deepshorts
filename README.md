@@ -1,49 +1,72 @@
-# Deepshorts skill
+# Deepshorts: make and edit videos from your agent
 
-Make information and learning videos (reels, explainers, product demos, tutorials) with Deepshorts Studio from your own agent: Claude, Codex, Cursor or any agent that reads [Agent Skills](https://agentskills.io/specification). Your agent places recipes on a Deepshorts canvas, runs them and edits the result; you approve what ships.
+![Deepshorts](assets/cover.png)
 
-This plugin holds one skill, `deepshorts`, and the connection to Deepshorts' MCP server. The skill teaches the tools: the canvas, images, video, voice, captions, music, motion graphics, the timeline editor, flavors, routines and posting. How to make the result good (motion graphics code, typography, speech direction, music and sound choices) stays on Deepshorts, as do your team's flavors, skills and looks: your agent reads them once you sign in.
+Tell Claude Code, Codex, ChatGPT or Cursor what the video is about. It works on a Deepshorts canvas: researches, writes the script, makes the pictures, clips, voice, music and motion graphics, and edits them together. You open the same canvas in your browser, change any step, and run only that step again.
 
-You need a Deepshorts account with a plan. The connection signs in with Google in your browser the first time a tool is used.
+**Nothing to set up.** No Remotion project, no Blender, no model keys. The tools run on Deepshorts.
 
-## Install
+## Start in one minute
 
-**Claude Code**
+In Claude Code:
 
 ```
-/plugin marketplace add deep-shorts/deepshorts-skills
+/plugin marketplace add deep-shorts/deepshorts
 /plugin install deepshorts@deepshorts-skills
 ```
 
-Then `/mcp` to sign in.
+Then `/mcp` to sign in, and say: *"Start a Deepshorts canvas and make a 30 second explainer on how EMIs work."*
 
-To get updates on their own, turn on auto-update once: type `/plugin`, open **Marketplaces**, pick **deepshorts-skills** and turn on auto-update. (It's off by default for marketplaces outside Anthropic's own.)
+[Claude chat, Codex, Cursor and other agents](#other-agents)
+
+## What your agent can do
+
+| | |
+|---|---|
+| **Research and script** | Searches the web, keeps its sources, writes the script |
+| **Pictures and clips** | The newest image and video models, picked for the job (40+ AI models in all) |
+| **Motion graphics** | Coded animation that stays editable: change a word or a colour, not the code |
+| **Voice, music, sound** | Narration, Hindi too, music, sound effects, cuts on the beat |
+| **Edit** | A timeline you and the agent both work on, captions, export |
+| **Post** | Drafts for YouTube, Instagram and Facebook, now or on a calendar. Nothing is posted without your approval |
+
+## Looks and motion graphics it can use
+
+More than 50 ready-made skills, each with samples: [see them all](https://deepshorts.ai/skills/). For example [Marker board](https://deepshorts.ai/skills/marker-board/), [Blueprint](https://deepshorts.ai/skills/blueprint/), [Kinetic type on the beat](https://deepshorts.ai/skills/kinetic-type-on-the-beat/), [Everyday screens](https://deepshorts.ai/skills/everyday-screens/) and [Paper stop-motion](https://deepshorts.ai/skills/paper-stop-motion/).
+
+They stay on Deepshorts, as do your team's own skills and looks: your agent reads them once you sign in.
+
+## What it costs
+
+The plugin is free and MIT. Making videos needs a Deepshorts account with a plan, [from $5 a month](https://deepshorts.ai/pricing/); your agent spends its credits.
+
+## Other agents
 
 **Claude chat and Cowork:** Customize › Plugins › Add › Add marketplace, with this repository's URL. Connect Deepshorts on the plugin's Connectors tab.
 
 **Codex**
 
 ```
-codex plugin marketplace add deep-shorts/deepshorts-skills
+codex plugin marketplace add deep-shorts/deepshorts
 ```
 
 Then open `/plugins`, install Deepshorts and start a new session.
 
-**Any other agent**
+**Cursor and any other agent**
 
 ```
-npx skills add deep-shorts/deepshorts-skills
+npx skills add deep-shorts/deepshorts
 ```
 
-This installs the skill only. Add the MCP server in your agent's settings: streamable HTTP at `https://mcp.deepshorts.ai/mcp`.
+This installs the skill only. Add the MCP server in your agent's settings: streamable HTTP at `https://mcp.deepshorts.ai/mcp`. You sign in with Google in your browser the first time a tool is used.
 
 ## Update
 
-Claude Code: `claude plugin update deepshorts@deepshorts-skills`, or turn on auto-update for the marketplace under `/plugin`. Claude chat: Customize › Plugins › Check for updates. Codex: `codex plugin marketplace upgrade`. Others: `npx skills update`.
+Claude Code: `claude plugin update deepshorts@deepshorts-skills`. To get updates on their own, type `/plugin`, open **Marketplaces**, pick **deepshorts-skills** and turn on auto-update. Claude chat: Customize › Plugins › Check for updates. Codex: `codex plugin marketplace upgrade`. Others: `npx skills update`.
 
 ## What it connects to
 
-Only `https://mcp.deepshorts.ai/mcp`. The plugin runs no scripts and no hooks. Some tools spend Deepshorts credits when your agent runs them. [Privacy](https://deepshorts.ai/privacy) · [Terms](https://deepshorts.ai/terms)
+Only Deepshorts: its MCP server at `https://mcp.deepshorts.ai/mcp`, and its file storage when your agent uploads a file you gave it. The plugin runs no scripts and no hooks. [Privacy](https://deepshorts.ai/privacy) · [Terms](https://deepshorts.ai/terms) · [Help](https://deepshorts.ai/contact/)
 
 ## Try
 
