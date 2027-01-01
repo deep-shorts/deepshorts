@@ -5,13 +5,13 @@ description: Start here. What Deepshorts Studio is for, who it serves, the worki
 
 # Deepshorts Studio
 
-Version 1.0.21. In an installed copy (a plugin or a skills folder): if the first two digits of the
+Version 1.0.22. In an installed copy (a plugin or a skills folder): if the first two digits of the
 Deepshorts MCP's built-in skills version aren't these, tell the person once, in one line, with the update command
 below, and carry on. Another last digit is a small change: say nothing.
 
 | Installed in | To update |
 |---|---|
-| Claude Code | `claude plugin update deepshorts@deepshorts-skills` |
+| Claude Code | `claude plugin update deepshorts@deepshorts` (installed under the old name: `deepshorts@deepshorts-skills`) |
 | Claude chat, Cowork | Customize › Plugins › Check for updates |
 | Codex | `codex plugin marketplace upgrade` |
 | Anything else | `npx skills update` |

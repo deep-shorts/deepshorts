@@ -12,7 +12,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add deep-shorts/deepshorts
-/plugin install deepshorts@deepshorts-skills
+/plugin install deepshorts@deepshorts
 ```
 
 Then `/mcp` to sign in, and say: *"Start a Deepshorts canvas and make a 30 second explainer on how EMIs work."*
@@ -62,7 +62,7 @@ This installs the skill only. Add the MCP server in your agent's settings: strea
 
 ## Update
 
-Claude Code: `claude plugin update deepshorts@deepshorts-skills`. To get updates on their own, type `/plugin`, open **Marketplaces**, pick **deepshorts-skills** and turn on auto-update. Claude chat: Customize › Plugins › Check for updates. Codex: `codex plugin marketplace upgrade`. Others: `npx skills update`.
+Claude Code: `claude plugin update deepshorts@deepshorts` (`deepshorts@deepshorts-skills` if you installed it under the old name). To get updates on their own, type `/plugin`, open **Marketplaces**, pick **deepshorts** and turn on auto-update. Claude chat: Customize › Plugins › Check for updates. Codex: `codex plugin marketplace upgrade`. Others: `npx skills update`.
 
 ## What it connects to
 

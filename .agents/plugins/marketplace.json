@@ -1,5 +1,5 @@
 {
-  "name": "deepshorts-skills",
+  "name": "deepshorts",
   "interface": {
     "displayName": "Deepshorts"
   },
@@ -8,7 +8,7 @@
       "name": "deepshorts",
       "source": {
         "source": "url",
-        "url": "https://github.com/deep-shorts/deepshorts-skills.git"
+        "url": "https://github.com/deep-shorts/deepshorts.git"
       },
       "policy": {
         "installation": "AVAILABLE",
